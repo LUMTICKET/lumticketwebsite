@@ -6,7 +6,7 @@ import { fetchEvents, fetchRoutes, formatMoney, type Listing } from "@/lib/api";
 import CheckoutModal from "@/components/CheckoutModal";
 import TicketPreview from "@/components/TicketPreview";
 
-const TABS = ["All", "Events", "Buses", "Travel & Tourism"] as const;
+const TABS = ["All", "Events", "Buses"] as const;
 type Tab = (typeof TABS)[number];
 
 const STATUS_LABEL: Record<string, string> = {
@@ -37,7 +37,7 @@ export default function Marketplace() {
     const merged = [
       ...(routes.status === "fulfilled" ? routes.value : []),
       ...(events.status === "fulfilled" ? events.value : []),
-    ];
+    ].filter((i) => i.group === "Buses" || i.group === "Events");
     setItems(merged);
     if (events.status === "rejected") console.error("Could not load events:", events.reason);
     setFailed(events.status === "rejected"); // events are the ticket catalog; don't hide their failure behind routes

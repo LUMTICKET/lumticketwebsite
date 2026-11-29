@@ -2383,3 +2383,162 @@ input {
   .lum-mkt-body h3 { font-size: 21px; }
   .lum-departures button { flex-wrap: wrap; }
 }
+
+/* ───────── Lumticket boarding-pass backdrop ───────── */
+.lum-ticket-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.lum-ticket-stage > .lum-experiences {
+  position: relative;
+  z-index: 1;
+  padding-top: 64px;
+}
+
+.lum-bp-backdrop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 620px;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.lum-bp-stack {
+  position: absolute;
+  top: 40px;
+  right: max(-10px, calc(50% - 690px));
+  display: flex;
+  width: 640px;
+  flex-direction: column;
+  gap: 22px;
+  transform: rotate(-12deg);
+}
+
+.lum-bp {
+  display: flex;
+  height: 176px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -18px rgba(4, 32, 69, 0.55);
+  color: #1b1b1b;
+}
+
+.lum-bp:nth-child(2) {
+  margin-left: 56px;
+}
+
+.lum-bp-stub {
+  position: relative;
+  display: flex;
+  flex: 0 0 36%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.lum-bp-stub strong {
+  margin-top: 4px;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.lum-bp-small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.lum-bp-barcode {
+  margin-top: auto;
+  height: 38px;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0 2px, transparent 2px 5px, rgba(0, 0, 0, 0.62) 5px 6px, transparent 6px 10px);
+}
+
+.lum-bp-main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 22px;
+  background:
+    radial-gradient(circle at 0 30%, transparent 9px, #fffdf7 10px),
+    #fffdf7;
+  background-size: 100% 100%;
+  -webkit-mask-image: radial-gradient(circle 10px at 0 30%, transparent 98%, #000 100%), radial-gradient(circle 10px at 0 75%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(circle 10px at 0 30%, transparent 98%, #000 100%), radial-gradient(circle 10px at 0 75%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+.lum-bp-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #042045;
+}
+
+.lum-bp-tag {
+  margin-top: 4px;
+  font-size: 9px;
+  color: #6b6b6b;
+}
+
+.lum-bp-title {
+  margin-top: 8px;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #042045;
+}
+
+.lum-bp-sub {
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a4a4a;
+}
+
+.lum-bp.is-rose .lum-bp-stub {
+  background: linear-gradient(135deg, #d9a79b 0%, #8f5f58 38%, #e7c1b6 60%, #7a4a45 100%);
+}
+.lum-bp.is-gold .lum-bp-stub {
+  background: linear-gradient(135deg, #ecd36f 0%, #b8921f 42%, #f2df8f 66%, #a88217 100%);
+}
+.lum-bp.is-gold .lum-bp-title {
+  color: #8a6a10;
+}
+.lum-bp.is-holo .lum-bp-stub {
+  color: #fff;
+  background: linear-gradient(135deg, #0a1a2e 0%, #1d6bff 26%, #00e0a0 42%, #ffd400 56%, #ff3d81 72%, #0a1a2e 100%);
+}
+.lum-bp.is-holo .lum-bp-barcode {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 2px, transparent 2px 5px, rgba(255, 255, 255, 0.85) 5px 6px, transparent 6px 10px);
+}
+
+.lum-ticket-stage .lum-section-heading > div:first-child {
+  max-width: 520px;
+}
+
+@media (max-width: 1100px) {
+  .lum-bp-stack {
+    right: -260px;
+    top: 60px;
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 720px) {
+  .lum-ticket-stage > .lum-experiences {
+    padding-top: 40px;
+  }
+  .lum-bp-stack {
+    right: -300px;
+    top: 210px;
+    transform: rotate(-12deg) scale(0.85);
+  }
+}

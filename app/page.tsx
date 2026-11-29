@@ -17,9 +17,10 @@ import {
   Truck,
   WifiOff,
 } from "lucide-react";
-import TicketHero3D from "@/components/TicketHero3D";
 import Marketplace from "@/components/Marketplace";
 import SiteNav from "@/components/SiteNav";
+import Logo from "@/components/Logo";
+import TicketBackdrop from "@/components/TicketBackdrop";
 
 const howItWorksSteps = [
   {
@@ -82,17 +83,19 @@ export default function HomePage() {
       <SiteNav />
 
       {/* --- LIVE TICKETS: events, buses & travel from the Lumticket API --- */}
+      <div className="lum-ticket-stage">
+      <TicketBackdrop />
       <section className="lum-experiences" id="tickets">
         <div className="lum-section-heading">
           <div>
             <div className="lum-eyebrow">
               <span className="lum-eyebrow-dot" />
-              TICKETS ON SALE NOW
+              BUSES & EVENTS IN MALAWI
             </div>
             <h2>
               Find your <span>ticket</span>
             </h2>
-            <p>Pick an event, or choose your seat on a bus, and pay as a guest or with your account.</p>
+            <p>Pick an event in Malawi, or choose your seat on a bus, and pay as a guest or with your account.</p>
           </div>
           <a href="https://business.lumticket.com" className="lum-button-outline">
             Start a Business <ArrowUpRight size={16} />
@@ -101,6 +104,7 @@ export default function HomePage() {
 
         <Marketplace />
       </section>
+      </div>
 
       {/* --- TRUST & PLATFORM GUARANTEES --- */}
       <section className="lum-guarantees">
@@ -191,14 +195,7 @@ export default function HomePage() {
       {/* --- FOOTER --- */}
       <footer className="lum-footer">
         <div className="lum-footer-main">
-          <a href="#" className="lum-logo">
-            <span className="lum-logo-icon">
-              <Ticket size={20} />
-            </span>
-            <span>
-              lum<span className="lum-gold">ticket</span>
-            </span>
-          </a>
+          <Logo />
           <p>The unified engine for bus travel, parcel freight, and events across SADC.</p>
         </div>
         <div className="lum-footer-bottom">

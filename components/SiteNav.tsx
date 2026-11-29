@@ -2,27 +2,21 @@
 
 import { useState } from "react";
 import { Building2, Menu, Ticket, X } from "lucide-react";
+import Logo from "@/components/Logo";
 
 export default function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <nav className="lum-nav">
-      <a href="/" className="lum-logo" aria-label="Lumticket home">
-        <span className="lum-logo-icon">
-          <Ticket size={21} strokeWidth={1.8} />
-        </span>
-        <span>
-          lum<span className="lum-gold">ticket</span>
-        </span>
-      </a>
+      <Logo />
 
       <div
         id="primary-navigation"
         className={`lum-nav-links ${menuOpen ? "is-open" : ""}`}
       >
-        <a href="/#discover" onClick={() => setMenuOpen(false)}>
-          Discover
+        <a href="/#tickets" onClick={() => setMenuOpen(false)}>
+          Buses &amp; Events
         </a>
         <a href="/#how-it-works" onClick={() => setMenuOpen(false)}>
           How It Works

@@ -1,11 +1,14 @@
 import Marketplace from "@/components/Marketplace";
 import SiteNav from "@/components/SiteNav";
+import TicketBackdrop from "@/components/TicketBackdrop";
 
 export default function TicketsPage() {
   return (
     <main className="lum-page">
       <SiteNav />
 
+      <div className="lum-ticket-stage">
+      <TicketBackdrop />
       <section className="lum-experiences" id="tickets">
         <div className="lum-section-heading">
           <div>
@@ -16,12 +19,13 @@ export default function TicketsPage() {
             <h1>
               Latest <span>tickets</span>
             </h1>
-            <p>Browse events and bus routes. For buses, you pick your own seat before you pay.</p>
+            <p>Browse events in Malawi and bus routes. For buses, you pick your own seat before you pay.</p>
           </div>
         </div>
 
         <Marketplace />
       </section>
+      </div>
     </main>
   );
 }

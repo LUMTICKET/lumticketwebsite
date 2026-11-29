@@ -1,5 +1,6 @@
 import Marketplace from "@/components/Marketplace";
 import SiteNav from "@/components/SiteNav";
+import Footer from "@/components/Footer";
 import TicketBackdrop from "@/components/TicketBackdrop";
 
 export default function TicketsPage() {
@@ -26,6 +27,7 @@ export default function TicketsPage() {
         <Marketplace />
       </section>
       </div>
+      <Footer />
     </main>
   );
 }

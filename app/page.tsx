@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import Marketplace from "@/components/Marketplace";
 import SiteNav from "@/components/SiteNav";
-import Logo from "@/components/Logo";
+import Footer from "@/components/Footer";
 import TicketBackdrop from "@/components/TicketBackdrop";
 
 const howItWorksSteps = [
@@ -193,17 +193,7 @@ export default function HomePage() {
       </section>
 
       {/* --- FOOTER --- */}
-      <footer className="lum-footer">
-        <div className="lum-footer-main">
-          <Logo />
-          <p>The unified engine for bus travel, parcel freight, and events across SADC.</p>
-        </div>
-        <div className="lum-footer-bottom">
-          <span className="lum-copyright">
-            © {new Date().getFullYear()} Lumticket Technologies. All rights reserved.
-          </span>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

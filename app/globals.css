@@ -2652,3 +2652,45 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+/* Solid navy search + Start a Business buttons */
+.lum-ticket-stage .lum-experience-search {
+  background: #042045;
+  border-color: #042045;
+  color: #d9b045;
+}
+.lum-ticket-stage .lum-experience-search input {
+  color: #ffffff;
+  background: transparent;
+}
+.lum-ticket-stage .lum-experience-search input::placeholder {
+  color: #b7cbe8;
+  opacity: 1;
+}
+.lum-nav .lum-button-outline-sm,
+.lum-section-heading .lum-button-outline {
+  background: #042045;
+  border-color: #042045;
+  color: #ffffff;
+}
+.lum-nav .lum-button-outline-sm:hover,
+.lum-section-heading .lum-button-outline:hover {
+  background: #0c2c56;
+  border-color: #0c2c56;
+}
+
+/* Soften the ticket background so the content on top is easy to read */
+.lum-bp-stack {
+  opacity: 0.55;
+}
+.lum-category-tabs {
+  background: #fffdf7;
+  border-radius: 999px;
+  padding: 4px;
+  width: fit-content;
+}
+@media (max-width: 1100px) {
+  .lum-bp-stack {
+    opacity: 0.3;
+  }
+}

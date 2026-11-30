@@ -401,15 +401,22 @@ export async function waitForTicket(
               status: str(b.status),
               detail: str(b.detail),
               tickets: Array.isArray(data.tickets)
-                ? data.tickets
-                    .map((t) => ({
-                      reference: str((t as Raw).reference),
-                      seat: str((t as Raw).seat),
-                    }))
-                    .filter(
-                      (ticket): ticket is { reference: string; seat?: string } =>
-                        typeof ticket.reference === "string" && ticket.reference.length > 0,
-                    )
+                ? data.tickets.reduce<{ reference: string; seat?: string }[]>(
+                    (validTickets, t) => {
+                      const rawTicket = t as Raw;
+                      const ticketReference = str(rawTicket.reference);
+                      if (!ticketReference) return validTickets;
+
+                      const seat = str(rawTicket.seat);
+                      validTickets.push(
+                        seat
+                          ? { reference: ticketReference, seat }
+                          : { reference: ticketReference },
+                      );
+                      return validTickets;
+                    },
+                    [],
+                  )
                 : [],
             },
           };

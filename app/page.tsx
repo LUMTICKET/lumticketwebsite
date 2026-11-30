@@ -95,7 +95,7 @@ export default function HomePage() {
             <h2>
               Find your <span>ticket</span>
             </h2>
-            <p>Pick an event in Malawi, or choose your seat on a bus, and pay as a guest or with your account.</p>
+            <p>Pick an event in Malawi, or choose your seat on a bus. No sign-up: confirm your email, then pay.</p>
           </div>
           <a href="https://business.lumticket.com" className="lum-button-outline">
             Start a Business <ArrowUpRight size={16} />

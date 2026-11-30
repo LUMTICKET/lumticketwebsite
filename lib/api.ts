@@ -7,38 +7,9 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    readonly code?: string,
   ) {
     super(message);
-  }
-}
-
-/* ---------------------------------- session --------------------------------- */
-
-const SESSION_KEY = "lum_customer_session";
-
-export interface CustomerSession {
-  token: string;
-  refreshToken?: string;
-  email?: string;
-}
-
-export function getSession(): CustomerSession | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.sessionStorage.getItem(SESSION_KEY);
-    return raw ? (JSON.parse(raw) as CustomerSession) : null;
-  } catch {
-    return null;
-  }
-}
-
-export function setSession(session: CustomerSession | null) {
-  if (typeof window === "undefined") return;
-  try {
-    if (session) window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    else window.sessionStorage.removeItem(SESSION_KEY);
-  } catch {
-    /* storage unavailable — session lives only for this call chain */
   }
 }
 
@@ -46,21 +17,20 @@ export function setSession(session: CustomerSession | null) {
 
 async function request<T>(
   path: string,
-  options: { method?: string; body?: unknown; token?: string } = {},
+  options: { method?: string; body?: unknown } = {},
 ): Promise<T> {
-  const { method = "GET", body, token } = options;
+  const { method = "GET", body } = options;
   const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers: {
       "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
     cache: "no-store",
   });
   const payload = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new ApiError(res.status, payload?.error ?? `Request failed (${res.status})`);
+    throw new ApiError(res.status, payload?.error ?? `Request failed (${res.status})`, str(payload?.code));
   }
   return payload as T;
 }
@@ -252,142 +222,6 @@ export async function fetchSeatMap(scheduleId: number): Promise<SeatMap> {
   };
 }
 
-/* ----------------------------------- auth ----------------------------------- */
-
-export type SignInResult =
-  | { status: "authenticated" }
-  | { status: "needs2FA"; challengeToken: string; maskedDestination?: string };
-
-export async function signIn(identifier: string, password: string): Promise<SignInResult> {
-  const data = await request<Raw>("/api/auth/login", {
-    method: "POST",
-    body: { identifier, password },
-  });
-  if (data.requires2FA) {
-    return {
-      status: "needs2FA",
-      challengeToken: String(data.challengeToken),
-      maskedDestination: str(data.maskedDestination),
-    };
-  }
-  setSession({
-    token: String(data.token),
-    refreshToken: str(data.refreshToken),
-    email: identifier,
-  });
-  return { status: "authenticated" };
-}
-
-export async function verifyTwoFactor(challengeToken: string, code: string, email?: string) {
-  const data = await request<Raw>("/api/auth/2fa", {
-    method: "POST",
-    body: { challengeToken, code },
-  });
-  setSession({ token: String(data.token), refreshToken: str(data.refreshToken), email });
-}
-
-export async function resendTwoFactor(challengeToken: string) {
-  await request("/api/auth/2fa/resend", { method: "POST", body: { challengeToken } });
-}
-
-export interface SignUpInput {
-  email: string;
-  password: string;
-  name?: string;
-  phone?: string;
-}
-
-export async function signUp(input: SignUpInput) {
-  const data = await request<Raw>("/api/auth/signup", {
-    method: "POST",
-    body: {
-      email: input.email,
-      password: input.password,
-      ...(input.name ? { name: input.name } : {}),
-      ...(input.phone ? { phone: input.phone } : {}),
-    },
-  });
-  setSession({ token: String(data.token), refreshToken: str(data.refreshToken), email: input.email });
-}
-
-/**
- * Guest checkout.
- *
- * The API has no anonymous-purchase endpoint yet (POST /api/bookings needs a bearer
- * token), so a guest is given a lightweight customer account behind the scenes using
- * their email and a random password. If the email already has an account the API
- * answers 409 and the UI asks them to sign in instead.
- *
- * When the backend adds a real guest endpoint, replace the body of this function —
- * nothing else in the UI needs to change.
- */
-export async function startGuestSession(input: { email: string; name?: string; phone?: string }) {
-  const bytes = crypto.getRandomValues(new Uint8Array(18));
-  const password = `Lm1!${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
-  await signUp({ ...input, password });
-}
-
-/* --------------------------------- bookings --------------------------------- */
-
-export interface BookingInput {
-  kind: ListingKind;
-  title: string;
-  scheduledFor: string; // ISO date-time
-  amount: number; // total, minor units
-  currency: string;
-  paymentId?: number; // succeeded PayChangu payment backing this booking
-}
-
-export interface BookingResult {
-  reference: string;
-}
-
-export async function createBooking(input: BookingInput): Promise<BookingResult> {
-  const session = getSession();
-  if (!session) throw new ApiError(401, "Please sign in to continue.");
-  const data = await request<Raw>("/api/bookings", {
-    method: "POST",
-    token: session.token,
-    body: input,
-  });
-  const booking = (data.booking as Raw | undefined) ?? data;
-  const reference = str(booking.reference) ?? str(data.reference);
-  if (!reference) throw new ApiError(502, "Booking was created but no reference was returned.");
-  return { reference };
-}
-
-export interface BookingRecord {
-  reference: string;
-  status?: string;
-  title?: string;
-  scheduledFor?: string;
-  amount?: number;
-}
-
-/**
- * GET /api/bookings/:reference (owner only). Used right after checkout to confirm the API really
- * holds the booking whose reference is encoded in the ticket QR. Returns null if it can't be read.
- */
-export async function fetchBooking(reference: string): Promise<BookingRecord | null> {
-  const session = getSession();
-  if (!session) return null;
-  try {
-    const data = await request<Raw>(`/api/bookings/${encodeURIComponent(reference)}`, { token: session.token });
-    const b = (data.booking as Raw | undefined) ?? data;
-    const ref = str(b.reference);
-    if (!ref || ref.toLowerCase() !== reference.toLowerCase()) return null;
-    return {
-      reference: ref,
-      status: str(b.status),
-      title: str(b.title),
-      scheduledFor: str(b.scheduledFor),
-      amount: num(b.amount),
-    };
-  } catch {
-    return null;
-  }
-}
-
 /* --------------------------------- payments --------------------------------- */
 
 export type PayMethod = "tnm" | "airtel" | "card";
@@ -404,6 +238,8 @@ export interface TicketBooking {
 
 export interface CheckoutStart {
   paymentId: number;
+  /** Lets this buyer (and only them) poll the payment without an account. */
+  accessToken: string;
   checkoutUrl?: string; // set when the buyer finishes on PayChangu's secure page (card, or hosted mobile money)
 }
 
@@ -422,23 +258,86 @@ export async function getCheckoutConfig(): Promise<{ hosted: boolean }> {
   return { hosted: true };
 }
 
+/* ------------------------------ email confirmation ----------------------------- */
+
+export interface EmailChallenge {
+  challengeToken: string;
+  maskedEmail: string;
+  expiresIn: number; // seconds the code stays valid
+}
+
+export interface ConfirmedEmail {
+  email: string;
+  /** Proof the buyer controls `email`. Checkout requires it; the ticket is sent to that address. */
+  emailToken: string;
+}
+
+/** POST /api/checkout/email: emails a 6-digit code to the address the buyer typed. */
+export async function sendEmailCode(email: string): Promise<EmailChallenge> {
+  const data = await request<Raw>("/api/checkout/email", { method: "POST", body: { email } });
+  const challengeToken = str(data.challengeToken);
+  if (!challengeToken) throw new ApiError(502, "We couldn't send the confirmation email. Please try again.");
+  return { challengeToken, maskedEmail: str(data.maskedEmail) ?? "your email", expiresIn: num(data.expiresIn) ?? 600 };
+}
+
+/** POST /api/checkout/email/confirm: checks the code and returns the proof checkout needs. */
+export async function confirmEmailCode(challengeToken: string, code: string): Promise<ConfirmedEmail & { expiresIn: number }> {
+  const data = await request<Raw>("/api/checkout/email/confirm", { method: "POST", body: { challengeToken, code } });
+  const email = str(data.email);
+  const emailToken = str(data.emailToken);
+  if (!email || !emailToken) throw new ApiError(502, "Confirmation response was incomplete. Please try again.");
+  return { email, emailToken, expiresIn: num(data.expiresIn) ?? 1800 };
+}
+
+// Remembered for this browser tab only, so buying a second ticket doesn't mean confirming again.
+const CONFIRMED_KEY = "lum-confirmed-email";
+
+export function loadConfirmedEmail(): ConfirmedEmail | null {
+  try {
+    const raw = sessionStorage.getItem(CONFIRMED_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as { email?: string; emailToken?: string; until?: number };
+    if (!v.email || !v.emailToken || !v.until || v.until < Date.now()) {
+      sessionStorage.removeItem(CONFIRMED_KEY);
+      return null;
+    }
+    return { email: v.email, emailToken: v.emailToken };
+  } catch {
+    return null;
+  }
+}
+
+export function saveConfirmedEmail(c: ConfirmedEmail, expiresInSeconds: number) {
+  try {
+    sessionStorage.setItem(CONFIRMED_KEY, JSON.stringify({ ...c, until: Date.now() + (expiresInSeconds - 60) * 1000 }));
+  } catch {
+    /* storage unavailable: the buyer just confirms again next time */
+  }
+}
+
+export function clearConfirmedEmail() {
+  try {
+    sessionStorage.removeItem(CONFIRMED_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
 /**
- * POST /api/checkout/tickets. The server prices the order from the ticket type and decides which
- * business is paid; we only say what we want and how we'll pay. With no method the buyer pays on
+ * POST /api/checkout/tickets. No account: the buyer confirms their email first (see above) and the API
+ * sends the ticket to that confirmed address. The server prices the order from the ticket type and decides
+ * which business is paid; we only say what we want and how we'll pay. With no method the buyer pays on
  * PayChangu's secure page.
  */
 export async function startTicketCheckout(input: {
+  emailToken: string;
   ticketTypeId: number;
   quantity: number;
   method?: PayMethod;
   phone?: string;
 }): Promise<CheckoutStart> {
-  const session = getSession();
-  if (!session) throw new ApiError(401, "Please sign in to continue.");
-  const data = await request<Raw>("/api/checkout/tickets", { method: "POST", token: session.token, body: input });
-  const paymentId = num(data.paymentId);
-  if (paymentId === undefined) throw new ApiError(502, "Payment started but no payment id was returned.");
-  return { paymentId, checkoutUrl: str(data.checkoutUrl) };
+  const data = await request<Raw>("/api/checkout/tickets", { method: "POST", body: input });
+  return parseStart(data);
 }
 
 /**
@@ -446,35 +345,42 @@ export async function startTicketCheckout(input: {
  * is still free and holds them for a few minutes while the buyer pays.
  */
 export async function startBusCheckout(input: {
+  emailToken: string;
   scheduleId: number;
   seats: string[];
   method?: PayMethod;
   phone?: string;
 }): Promise<CheckoutStart> {
-  const session = getSession();
-  if (!session) throw new ApiError(401, "Please sign in to continue.");
-  const data = await request<Raw>("/api/checkout/bus", { method: "POST", token: session.token, body: input });
+  const data = await request<Raw>("/api/checkout/bus", { method: "POST", body: input });
+  return parseStart(data);
+}
+
+function parseStart(data: Raw): CheckoutStart {
   const paymentId = num(data.paymentId);
-  if (paymentId === undefined) throw new ApiError(502, "Payment started but no payment id was returned.");
-  return { paymentId, checkoutUrl: str(data.checkoutUrl) };
+  const accessToken = str(data.accessToken);
+  if (paymentId === undefined || !accessToken) throw new ApiError(502, "Payment started but the response was incomplete. Please try again.");
+  return { paymentId, accessToken, checkoutUrl: str(data.checkoutUrl) };
 }
 
 /**
  * Polls GET /api/checkout/tickets/:paymentId until the API has verified the payment with PayChangu and
- * issued the booking, or the payment fails / we time out.
+ * issued the booking, or the payment fails / we time out. The API emails the ticket itself; `emailed`
+ * says whether that copy went out.
  */
 export async function waitForTicket(
   paymentId: number,
+  accessToken: string,
   opts: { timeoutMs?: number; intervalMs?: number } = {},
-): Promise<{ outcome: "issued"; booking: TicketBooking } | { outcome: "failed" | "timeout" | "sold-out" }> {
-  const session = getSession();
-  if (!session) throw new ApiError(401, "Please sign in to continue.");
+): Promise<
+  | { outcome: "issued"; booking: TicketBooking; emailed: boolean }
+  | { outcome: "failed" | "timeout" | "sold-out" }
+> {
   const { timeoutMs = 300_000, intervalMs = 3_000 } = opts;
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     await new Promise((r) => setTimeout(r, intervalMs));
     try {
-      const data = await request<Raw>(`/api/checkout/tickets/${paymentId}`, { token: session.token });
+      const data = await request<Raw>(`/api/checkout/tickets/${paymentId}?token=${encodeURIComponent(accessToken)}`);
       const status = str(data.status);
       if (status === "failed") return { outcome: "failed" };
       if (status === "succeeded") {
@@ -484,6 +390,7 @@ export async function waitForTicket(
         if (b && reference) {
           return {
             outcome: "issued",
+            emailed: data.emailed === true,
             booking: {
               reference,
               title: str(b.title),
@@ -502,31 +409,6 @@ export async function waitForTicket(
     }
   }
   return { outcome: "timeout" };
-}
-
-/* ------------------------------- ticket email ------------------------------- */
-
-export interface TicketEmail {
-  email: string;
-  reference: string;
-  title: string;
-  when: string;
-  quantity: number;
-  total: string;
-}
-
-export async function sendTicketEmail(ticket: TicketEmail): Promise<boolean> {
-  try {
-    const res = await fetch("/api/send-ticket", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(ticket),
-    });
-    const data = await res.json().catch(() => null);
-    return res.ok && data?.sent === true;
-  } catch {
-    return false;
-  }
 }
 
 /* --------------------------------- helpers ---------------------------------- */

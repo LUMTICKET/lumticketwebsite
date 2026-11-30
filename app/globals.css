@@ -2768,3 +2768,13 @@ html { scroll-padding-top: 90px; }
   .lum-checkout-summary { position: static; }
   .lum-checkout-card { padding: 22px 18px; }
 }
+
+/* Email confirmation step in checkout */
+.lum-code-input { font-size: 22px; letter-spacing: 0.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.lum-email-confirmed { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #e6f4ea; color: #1d5a35; }
+.lum-email-confirmed > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lum-email-confirmed small { font-size: 11px; opacity: 0.8; }
+.lum-email-confirmed strong { overflow-wrap: anywhere; font-size: 14px; }
+.lum-email-confirmed .lum-link-button { align-self: center; color: inherit; flex: none; }
+.lum-email-actions { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lum-email-actions .lum-link-button { align-self: auto; }

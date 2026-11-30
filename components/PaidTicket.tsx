@@ -156,10 +156,10 @@ export default function PaidTicket({
       <p className="lum-paid-lead">
         {emailed ? (
           <>
-            <Mail size={14} /> A copy was sent to <strong>{email}</strong>.
+            <Mail size={14} /> Your ticket was emailed to <strong>{email}</strong>. Check your spam folder if you don&apos;t see it.
           </>
         ) : (
-          <>Save this ticket now. Show the QR code at boarding or entry. Your reference works too if the code can&apos;t be scanned.</>
+          <>We couldn&apos;t email your ticket just now. Save it now: show the QR code at boarding or entry. Your reference works too if the code can&apos;t be scanned.</>
         )}
       </p>
 

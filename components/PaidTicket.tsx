@@ -49,6 +49,7 @@ export default function PaidTicket({
   emailed,
   verify,
   status,
+  individualTickets,
 }: {
   item: Listing;
   paid: PaidInfo;
@@ -56,6 +57,7 @@ export default function PaidTicket({
   emailed: boolean;
   verify: VerifyState;
   status?: string;
+  individualTickets?: { reference: string; seat?: string }[];
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
@@ -150,7 +152,12 @@ export default function PaidTicket({
       </div>
 
       <div ref={wrapRef} className="lum-paid-ticket">
-        <TicketSVG item={item} paid={paid} />
+        {individualTickets && individualTickets.length > 1 ? individualTickets.map((ticket, index) => (
+          <div key={ticket.reference} className="lum-individual-ticket">
+            <p className="lum-ticket-number">Ticket {index + 1} of {individualTickets.length}</p>
+            <TicketSVG item={item} paid={{ ...paid, reference: ticket.reference, quantity: 1, seats: ticket.seat ? [ticket.seat] : undefined, total: paid.total }} />
+          </div>
+        )) : <TicketSVG item={item} paid={{ ...paid, reference: individualTickets?.[0]?.reference ?? paid.reference, quantity: 1, seats: individualTickets?.[0]?.seat ? [individualTickets[0].seat] : paid.seats }} />}
       </div>
 
       <p className="lum-paid-lead">

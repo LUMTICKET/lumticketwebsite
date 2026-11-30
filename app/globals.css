@@ -2191,7 +2191,9 @@ input {
   font-size: 11px; font-weight: 650;
 }
 .lum-verify.is-ok { color: #1d5a35; background: #e6f4ea; }
-.lum-paid-ticket { display: grid; place-items: center; }
+.lum-paid-ticket { display: grid; place-items: center; gap: 18px; }
+.lum-individual-ticket { display: grid; justify-items: center; gap: 6px; width: 100%; }
+.lum-ticket-number { margin: 0; color: #cc9f2f; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .lum-paid-ticket .lum-ticket-svg.is-tall { max-width: 340px; }
 .lum-paid-lead { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; color: #5d6a7d; font-size: 12px; line-height: 1.6; text-align: center; }
 .lum-paid-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }

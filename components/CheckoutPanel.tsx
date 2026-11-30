@@ -28,9 +28,11 @@ interface Receipt {
   emailed: boolean;
   email: string;
   total: string;
+  unitTotal: string;
   when: string;
   quantity: number;
   seats?: string[];
+  tickets?: { reference: string; seat?: string }[];
 }
 
 const MAX_QTY_CAP = 10;
@@ -147,9 +149,11 @@ export default function CheckoutPanel({ item }: { item: Listing }) {
       emailed,
       email: buyer.email,
       total: formatMoney(total, item.currency),
+      unitTotal: formatMoney(unitPrice, item.currency),
       when: formatWhen(busChoice?.departure.departureAt ?? item.startsAt ?? booking.scheduledFor ?? ""),
       quantity: qtyEff,
       seats: busChoice?.seats,
+      tickets: result.booking.tickets,
     });
     setVerify("ok"); // the reference comes straight from the API's booking record
     setBookingStatus(booking.status);
@@ -251,10 +255,11 @@ export default function CheckoutPanel({ item }: { item: Listing }) {
             paid={{
               reference: receipt.reference,
               quantity: receipt.quantity,
-              total: receipt.total,
+              total: receipt.unitTotal,
               when: receipt.when,
               seats: receipt.seats,
             }}
+            individualTickets={receipt.tickets}
             email={receipt.email}
             emailed={receipt.emailed}
             verify={verify}

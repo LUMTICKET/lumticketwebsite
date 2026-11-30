@@ -234,6 +234,7 @@ export interface TicketBooking {
   quantity?: number;
   status?: string;
   detail?: string; // e.g. "Seat 3, 4 · Operator"
+  tickets?: { reference: string; seat?: string }[]; // one unique QR reference per purchased event ticket
 }
 
 export interface CheckoutStart {
@@ -399,6 +400,9 @@ export async function waitForTicket(
               quantity: num(b.quantity),
               status: str(b.status),
               detail: str(b.detail),
+              tickets: Array.isArray(data.tickets)
+                ? data.tickets.map((t) => ({ reference: str((t as Raw).reference), seat: str((t as Raw).seat) })).filter((t) => Boolean(t.reference))
+                : [],
             },
           };
         }

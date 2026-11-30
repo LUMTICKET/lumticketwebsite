@@ -9,7 +9,7 @@
   background: var(--lum-cream);
   color: var(--lum-navy);
   font-family: inherit;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .lum-page * {
@@ -2693,4 +2693,78 @@ input {
   .lum-bp-stack {
     opacity: 0.3;
   }
+}
+
+
+/* ═════════ Fixed navigation (stays put while the page scrolls) ═════════ */
+.lum-nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  width: 100%;
+  background: var(--lum-cream);
+  border-bottom: 1px solid var(--lum-border);
+  box-shadow: 0 6px 20px rgba(4, 32, 69, 0.06);
+}
+.lum-nav-shell .lum-nav {
+  border-bottom: 0;
+}
+html { scroll-padding-top: 90px; }
+
+/* ═════════ Checkout page (replaces the old modal) ═════════ */
+.lum-checkout-page {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 28px clamp(16px, 4vw, 48px) 72px;
+  min-height: 70vh;
+}
+.lum-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--lum-muted);
+  transition: color 180ms ease;
+}
+.lum-back-link:hover { color: var(--lum-navy); }
+.lum-checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+.lum-checkout-summary {
+  position: sticky;
+  top: 104px;
+  padding: 24px;
+  border: 1px solid var(--lum-border);
+  border-radius: 20px;
+  background: white;
+}
+.lum-checkout-ticket { margin-bottom: 18px; }
+.lum-checkout-skel { min-height: 420px; border-radius: 20px; }
+.lum-checkout-card {
+  width: 100%;
+  padding: 34px;
+  border: 1px solid var(--lum-border);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 18px 50px rgba(4, 32, 69, 0.08);
+}
+/* Seat map and the paid ticket need room, so they take the full width. */
+.lum-checkout-layout:has(.lum-checkout-card.is-wide) { grid-template-columns: minmax(0, 1fr); }
+.lum-checkout-layout:has(.lum-checkout-card.is-wide) .lum-checkout-summary { position: static; }
+.lum-checkout-layout:has(.lum-checkout-card.is-wide) .lum-checkout-ticket,
+.lum-checkout-layout:has(.lum-checkout-card.is-wide) .lum-ticket-details,
+.lum-checkout-layout:has(.lum-checkout-card.is-wide) .lum-ticket-chips { display: none; }
+.lum-checkout-layout:has(.lum-checkout-card.is-wide) .lum-checkout-summary { padding: 0; border: 0; background: none; }
+.lum-checkout-layout:has(.lum-checkout-card.is-wide) .lum-preview-poster { display: none; }
+.lum-paid-done { display: inline-flex; }
+
+@media (max-width: 900px) {
+  .lum-checkout-layout { grid-template-columns: minmax(0, 1fr); }
+  .lum-checkout-summary { position: static; }
+  .lum-checkout-card { padding: 22px 18px; }
 }

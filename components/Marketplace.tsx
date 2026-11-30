@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowRight, Armchair, Bus, CalendarDays, Compass, MapPin, RefreshCw, Search } from "lucide-react";
 import { fetchEvents, fetchRoutes, formatMoney, type Listing } from "@/lib/api";
-import CheckoutModal from "@/components/CheckoutModal";
-import TicketPreview from "@/components/TicketPreview";
+import Link from "next/link";
 
 const TABS = ["All", "Events", "Buses"] as const;
 type Tab = (typeof TABS)[number];
@@ -27,8 +26,6 @@ export default function Marketplace() {
   const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<Tab>("All");
   const [search, setSearch] = useState("");
-  const [selected, setSelected] = useState<Listing | null>(null); // ticket preview
-  const [checkout, setCheckout] = useState<Listing | null>(null); // payment step
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -160,15 +157,17 @@ export default function Marketplace() {
                       <small>From</small>
                       {formatMoney(item.fromPrice, item.currency)}
                     </span>
-                    <button
-                      className="lum-button-primary-card"
-                      disabled={soldOut || !buyable}
-                      onClick={() => (isBus ? setCheckout(item) : setSelected(item))}
-                    >
-                      {isBus && buyable && !soldOut && <Armchair size={18} />}
-                      <span>{soldOut ? "Sold out" : buyable ? (isBus ? "Choose seats" : "Buy now") : "Coming soon"}</span>
-                      {!soldOut && buyable && !isBus && <ArrowRight size={18} />}
-                    </button>
+                    {soldOut || !buyable ? (
+                      <button className="lum-button-primary-card" disabled>
+                        <span>{soldOut ? "Sold out" : "Coming soon"}</span>
+                      </button>
+                    ) : (
+                      <Link href={`/checkout/${encodeURIComponent(item.key)}`} className="lum-button-primary-card">
+                        {isBus && <Armchair size={18} />}
+                        <span>{isBus ? "Choose seats" : "Buy now"}</span>
+                        {!isBus && <ArrowRight size={18} />}
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
@@ -177,18 +176,6 @@ export default function Marketplace() {
         </div>
       )}
 
-      {selected && !checkout && (
-        <TicketPreview item={selected} onClose={() => setSelected(null)} onContinue={() => setCheckout(selected)} />
-      )}
-      {checkout && (
-        <CheckoutModal
-          item={checkout}
-          onClose={() => {
-            setCheckout(null);
-            setSelected(null);
-          }}
-        />
-      )}
     </>
   );
 }

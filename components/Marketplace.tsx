@@ -140,9 +140,6 @@ export default function Marketplace({
         )}
 
         <div className="gl-mobile-actions">
-          <button type="button" className="gl-icon-btn is-round" aria-label="Search trips" onClick={focusSearch}>
-            <Search size={20} />
-          </button>
           <button
             type="button"
             className="gl-icon-btn"
@@ -190,6 +187,25 @@ export default function Marketplace({
         <h1>{variant === "trips" ? "Find Your Next Trip" : "Explore New Bus Trips"}</h1>
       </section>
 
+      <div className="gl-chips" role="tablist" aria-label="Ticket type">
+        {TABS.map(({ id, label, Icon }) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            aria-label={label}
+            className={`gl-chip${tab === id ? " is-active" : ""}`}
+            onClick={() => setTab(id)}
+          >
+            <span className="gl-chip-icon">
+              <Icon size={19} />
+            </span>
+            <span className="gl-chip-label">{label}</span>
+          </button>
+        ))}
+      </div>
+
       {/* Search + filter */}
       <div className="gl-search-row">
         <label className="gl-search">
@@ -221,25 +237,6 @@ export default function Marketplace({
         >
           <SlidersHorizontal size={19} />
         </button>
-      </div>
-
-      <div className="gl-chips" role="tablist" aria-label="Ticket type">
-        {TABS.map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            aria-label={label}
-            className={`gl-chip${tab === id ? " is-active" : ""}`}
-            onClick={() => setTab(id)}
-          >
-            <span className="gl-chip-icon">
-              <Icon size={19} />
-            </span>
-            <span className="gl-chip-label">{label}</span>
-          </button>
-        ))}
       </div>
 
       {/* Results */}
@@ -335,15 +332,25 @@ export default function Marketplace({
 
                   <div className="gl-trip-visual">
                     {isBus ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        className="gl-bus-photo"
-                        src="/images/bus-coach-dark.png"
-                        alt=""
-                        width={1248}
-                        height={832}
-                        loading="lazy"
-                      />
+                      item.image ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          className="gl-bus-photo"
+                          src={item.image}
+                          alt={`${item.title} bus`}
+                          loading="lazy"
+                        />
+                      ) : (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          className="gl-bus-photo"
+                          src="/images/bus-coach-dark.png"
+                          alt=""
+                          width={1248}
+                          height={832}
+                          loading="lazy"
+                        />
+                      )
                     ) : item.image ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img

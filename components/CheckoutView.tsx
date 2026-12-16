@@ -100,9 +100,11 @@ function CheckoutBody({ item }: { item: Listing }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img className="lum-preview-poster" src={item.image} alt={`${item.title} poster`} />
         )}
-        <div className="lum-checkout-ticket">
-          <TicketSVG item={item} />
-        </div>
+        {item.routeId !== undefined && (
+          <div className="lum-checkout-ticket">
+            <TicketSVG item={item} />
+          </div>
+        )}
         <dl className="lum-ticket-details">
           {rows.map(([k, v]) => (
             <div key={k}>

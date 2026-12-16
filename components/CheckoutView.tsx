@@ -47,9 +47,8 @@ export default function CheckoutView({ listingKey }: { listingKey: string }) {
       <SiteNav />
 
       <section className="lum-checkout-page">
-        <Link href="/tickets" className="lum-back-link">
-          <ArrowLeft size={16} />
-          <span>Back to tickets</span>
+        <Link href="/tickets" className="lum-back-link" aria-label="Back to trips">
+          <ArrowLeft size={18} />
         </Link>
 
         {state.phase === "loading" && (

@@ -2723,14 +2723,18 @@ html { scroll-padding-top: 90px; }
 .lum-back-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   margin-bottom: 22px;
-  font-size: 14px;
-  font-weight: 650;
-  color: var(--lum-muted);
-  transition: color 180ms ease;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 14px;
+  background: #f8f9fa;
+  box-shadow: 0 4px 12px rgba(37, 49, 61, 0.06), inset 0 1px 0 #ffffff;
+  color: #1f2937;
+  transition: background 160ms ease, color 160ms ease;
 }
-.lum-back-link:hover { color: var(--lum-navy); }
+.lum-back-link:hover { background: #eef1f5; color: #111827; }
 .lum-checkout-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);

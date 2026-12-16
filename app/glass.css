@@ -1107,26 +1107,23 @@ body {
 .gl-checkout-root .lum-back-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 42px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   margin-bottom: 20px;
-  padding: 0 16px 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 14px;
+  background: #f8f9fa;
   box-shadow:
-    0 8px 22px rgba(37, 49, 61, 0.07),
+    0 4px 12px rgba(37, 49, 61, 0.06),
     inset 0 1px 0 #ffffff;
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  color: #47535d;
-  font-size: 13px;
-  font-weight: 650;
+  color: #1f2937;
+  transition: background 160ms ease, color 160ms ease;
 }
 
 .gl-checkout-root .lum-back-link:hover {
-  background: rgba(255, 255, 255, 0.82);
-  color: #121518;
+  background: #eef1f5;
+  color: #111827;
 }
 
 .gl-checkout-root .lum-checkout-layout {

@@ -41,7 +41,7 @@ export default function SeatsView({ listingKey }: { listingKey: string }) {
       <SiteNav />
       <section className="lum-checkout-page">
         <Link href="/tickets?tab=buses" className="lum-back-link" aria-label="Back to trips">
-          <ArrowLeft size={16} />
+          <ArrowLeft size={18} />
         </Link>
         {loading ? (
           <div className="lum-checkout-layout" aria-busy="true">

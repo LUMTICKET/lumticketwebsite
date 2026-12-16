@@ -94,7 +94,7 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
         <SiteNav />
         <section className="lum-checkout-page">
           <Link href="/tickets" className="lum-back-link" aria-label="Back to trips">
-            <ArrowLeft size={16} />
+            <ArrowLeft size={18} />
           </Link>
           <div className="lum-empty-state" role="status">
             <p>{state.phase === "error" ? "We couldn't load this trip." : "This trip is no longer available."}</p>
@@ -118,7 +118,7 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
 
       <section className="lum-checkout-page">
         <Link href="/tickets?tab=buses" className="lum-back-link" aria-label="Back to trips">
-          <ArrowLeft size={16} />
+          <ArrowLeft size={18} />
         </Link>
 
         <div className="lum-tripdetails">

@@ -64,12 +64,10 @@ export default function TripMap({
 
   if (!mounted) return <div className="lum-map-placeholder" />;
 
-  const center: Coords = destination ?? user ?? { lat: -13.9626, lng: 33.7741 };
-  const points: Coords[] = route && route.length > 1 ? route : [];
-  if (!points.length) {
-    if (user) points.push(user);
-    if (destination) points.push(destination);
-  }
+  const center: Coords = user ?? destination ?? { lat: -13.9626, lng: 33.7741 };
+  const points: Coords[] = [];
+  if (user) points.push(user);
+  if (destination) points.push(destination);
 
   const linePositions: [number, number][] =
     route && route.length > 1
@@ -85,8 +83,8 @@ export default function TripMap({
     <div className="lum-map-wrap">
       <MapContainer
         center={[center.lat, center.lng]}
-        zoom={7}
-        scrollWheelZoom={false}
+        zoom={17}
+        scrollWheelZoom={true}
         attributionControl={false}
         className="lum-map"
       >
@@ -110,7 +108,6 @@ export default function TripMap({
             pathOptions={{ color: "#e11d48", weight: 3, dashArray: "8 6" }}
           />
         )}
-        <FitBounds points={points} />
       </MapContainer>
     </div>
   );

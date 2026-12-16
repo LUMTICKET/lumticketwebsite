@@ -156,7 +156,6 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
             <div className="lum-selectseat-info">
               <Bus size={20} />
               <div>
-                <strong>Select your seat</strong>
                 <small>
                   {busChoice
                     ? `Seats ${busChoice.seats.join(", ")} · ${new Date(busChoice.departure.departureAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}`

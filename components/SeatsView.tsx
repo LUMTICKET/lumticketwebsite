@@ -57,9 +57,7 @@ export default function SeatsView({ listingKey }: { listingKey: string }) {
           </div>
         ) : (
           <div className="lum-seatpage">
-            <header className="lum-tripdetails-head">
-              <h2>Select your seat</h2>
-            </header>
+            <header className="lum-tripdetails-head" />
             <div className="lum-seatpanel glass-panel">
               <SeatPicker
                 routeId={item.routeId!}

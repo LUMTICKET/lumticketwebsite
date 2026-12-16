@@ -1511,3 +1511,207 @@ body {
     animation: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Trip details, map, select seat, buy modal
+   ═══════════════════════════════════════════════════════════════ */
+
+.lum-tripdetails {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.lum-tripdetails-head h2 {
+  margin: 6px 0 4px;
+  color: #121518;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 780;
+  letter-spacing: -0.04em;
+}
+
+.lum-tripdetails-head p {
+  margin: 0;
+  color: #68747e;
+  font-size: 14px;
+}
+
+.lum-map-card {
+  padding: 16px;
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,0.84);
+  background: linear-gradient(145deg, rgba(255,255,255,0.76), rgba(255,255,255,0.42));
+  box-shadow: 0 24px 64px rgba(37,49,61,0.11), inset 0 1px 0 rgba(255,255,255,0.95);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+}
+
+.lum-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #364149;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.lum-map-wrap {
+  height: 340px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(18,21,24,0.08);
+}
+
+.lum-map {
+  height: 100%;
+  width: 100%;
+}
+
+.lum-map-placeholder {
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.5);
+  color: #6a7680;
+}
+
+.lum-map-note {
+  margin: 10px 0 0;
+  color: #6a7680;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.lum-selectseat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.84);
+  background: linear-gradient(145deg, rgba(255,255,255,0.76), rgba(255,255,255,0.42));
+  box-shadow: 0 16px 40px rgba(37,49,61,0.09), inset 0 1px 0 #ffffff;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.lum-selectseat-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lum-selectseat-info strong {
+  display: block;
+  color: #121518;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lum-selectseat-info small {
+  display: block;
+  color: #6a7680;
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.lum-selectseat-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.lum-buy-btn {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid #121518;
+  border-radius: 999px;
+  background: #121518;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(18,21,24,0.2);
+}
+
+.lum-buy-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lum-seatpage {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lum-seatpanel {
+  padding: 20px;
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,0.84);
+  background: linear-gradient(145deg, rgba(255,255,255,0.76), rgba(255,255,255,0.42));
+  box-shadow: 0 20px 50px rgba(37,49,61,0.1), inset 0 1px 0 #ffffff;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+/* Modal */
+.lum-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18,21,24,0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.lum-modal-card {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(255,255,255,0.7));
+  box-shadow: 0 40px 80px rgba(18,21,24,0.35);
+}
+
+.lum-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(18,21,24,0.1);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.8);
+  color: #121518;
+  cursor: pointer;
+}
+
+.lum-modal-card .lum-checkout-card {
+  box-shadow: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+}

@@ -49,7 +49,7 @@ function formatWhen(iso: string) {
  * Buying a ticket needs no account or password, only a confirmed email: the buyer types it, we email a code,
  * they enter it, and only then can they pay. That way a ticket can't be sent to (or bought for) the wrong person.
  */
-export default function CheckoutPanel({ item }: { item: Listing }) {
+export default function CheckoutPanel({ item, initialBusChoice = null, onDone }: { item: Listing; initialBusChoice?: SeatChoice | null; onDone?: () => void }) {
   const MAX_QTY = Math.min(MAX_QTY_CAP, item.maxPerUser ?? MAX_QTY_CAP);
   const [email, setEmail] = useState("");
   // Email confirmation: typed -> code sent (challenge) -> confirmed (can pay).
@@ -66,7 +66,7 @@ export default function CheckoutPanel({ item }: { item: Listing }) {
   const [tierIdx, setTierIdx] = useState(0);
   // Bus routes: the departure + seats the customer picked before paying.
   const isBus = item.routeId !== undefined;
-  const [busChoice, setBusChoice] = useState<SeatChoice | null>(null);
+  const [busChoice, setBusChoice] = useState<SeatChoice | null>(initialBusChoice);
   const [seatStepError, setSeatStepError] = useState("");
   const [method, setMethod] = useState<PayMethod>("tnm");
   const [payPhone, setPayPhone] = useState("");
@@ -265,9 +265,15 @@ export default function CheckoutPanel({ item }: { item: Listing }) {
             verify={verify}
             status={bookingStatus}
           />
-          <Link href="/tickets" className="lum-button-gold lum-submit lum-paid-done">
-            <span>Done</span>
-          </Link>
+          {onDone ? (
+            <button type="button" className="lum-button-gold lum-submit lum-paid-done" onClick={onDone}>
+              <span>Done</span>
+            </button>
+          ) : (
+            <Link href="/tickets" className="lum-button-gold lum-submit lum-paid-done">
+              <span>Done</span>
+            </Link>
+          )}
         </>
       ) : (
         <>

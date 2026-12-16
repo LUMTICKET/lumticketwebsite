@@ -151,6 +151,7 @@ function normalizeRoute(r: Raw): Listing {
   if (rating) meta.push(`★ ${rating.toFixed(1)}`);
   return {
     routeId: num(r.id),
+    image: posterUrl(r.image),
     key: `route-${r.id ?? `${origin}-${destination}-${operator}`}`,
     kind: "bus",
     group: "Buses",
@@ -173,7 +174,22 @@ export async function fetchEvents(): Promise<Listing[]> {
 
 export async function fetchRoutes(): Promise<Listing[]> {
   const data = await request<unknown>("/api/catalog/routes");
-  return toArray(data, "routes").map(normalizeRoute);
+  const routes = toArray(data, "routes").map(normalizeRoute);
+  // Bus routes may not carry a photo on the route record; fetch the uploaded
+  // bus/trip image from the first upcoming departure so cards and tickets use it.
+  await Promise.all(
+    routes.map(async (route) => {
+      if (route.image || route.routeId === undefined) return;
+      try {
+        const departures = await fetchDepartures(route.routeId);
+        const first = departures.find((d) => d.image);
+        if (first?.image) route.image = first.image;
+      } catch {
+        /* keep the fallback image */
+      }
+    }),
+  );
+  return routes;
 }
 
 /* ------------------------------ bus departures ------------------------------ */
@@ -186,6 +202,8 @@ export interface Departure {
   price: number; // per seat
   currency: string;
   duration?: string;
+  /** Uploaded trip photo (business owner's image, or the assigned bus photo), proxied. */
+  image?: string;
 }
 
 export interface SeatMap {
@@ -207,6 +225,7 @@ export async function fetchDepartures(routeId: number): Promise<Departure[]> {
       price: num(r.price) ?? 0,
       currency: str(r.currency) ?? "MWK",
       duration: str(r.duration),
+      image: posterUrl(r.image),
     }))
     .filter((d) => d.id > 0 && d.departureAt && d.price > 0);
 }

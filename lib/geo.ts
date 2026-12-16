@@ -21,15 +21,21 @@ export async function geocode(place: string): Promise<Coords | null> {
 }
 
 export function getUserLocation(): Promise<Coords | null> {
+  if (typeof navigator === "undefined" || !navigator.geolocation) {
+    return Promise.resolve(null);
+  }
   return new Promise((resolve) => {
-    if (typeof navigator === "undefined" || !navigator.geolocation) {
-      resolve(null);
-      return;
-    }
+    let done = false;
+    const finish = (value: Coords | null) => {
+      if (done) return;
+      done = true;
+      resolve(value);
+    };
     navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      () => resolve(null),
+      (pos) => finish({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      () => finish(null),
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
     );
+    setTimeout(() => finish(null), 5000);
   });
 }

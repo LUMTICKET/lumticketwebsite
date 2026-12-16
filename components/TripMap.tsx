@@ -6,7 +6,6 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Coords } from "@/lib/geo";
 
-// Fix default marker icons (webpack/next asset handling).
 const icon = L.icon({
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
   iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
@@ -47,7 +46,7 @@ export default function TripMap({
   useEffect(() => setMounted(true), []);
   if (!mounted) return <div className="lum-map-placeholder" />;
 
-  const center: Coords = destination ?? user ?? { lat: -13.9626, lng: 33.7741 }; // Lilongwe default
+  const center: Coords = destination ?? user ?? { lat: -13.9626, lng: 33.7741 };
   const points: Coords[] = [];
   if (user) points.push(user);
   if (destination) points.push(destination);
@@ -56,7 +55,7 @@ export default function TripMap({
     <div className="lum-map-wrap">
       <MapContainer center={[center.lat, center.lng]} zoom={7} scrollWheelZoom={false} className="lum-map">
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+          attribution='&copy; <a href="https://carto.com/attributions">CARTO</a>'
           url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
         />
         {user && (

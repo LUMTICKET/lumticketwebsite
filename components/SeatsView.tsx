@@ -40,7 +40,7 @@ export default function SeatsView({ listingKey }: { listingKey: string }) {
       <TicketBackdrop />
       <SiteNav />
       <section className="lum-checkout-page">
-        <Link href={`/trip/${encodeURIComponent(listingKey)}`} className="lum-back-link" aria-label="Back to trip">
+        <Link href="/tickets?tab=buses" className="lum-back-link" aria-label="Back to trips">
           <ArrowLeft size={16} />
         </Link>
         {loading ? (

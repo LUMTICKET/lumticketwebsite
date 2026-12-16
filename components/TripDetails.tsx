@@ -123,12 +123,8 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
 
         <div className="lum-tripdetails">
           <header className="lum-tripdetails-head">
-            <span className="lum-card-category">{item.group}</span>
             <h2>{isBus ? destinationName : item.title}</h2>
-            <p>
-              {[item.operator ?? item.subtitle, item.place].filter(Boolean).join(" · ")}
-              {routeRating ? ` · ${routeRating}` : ""}
-            </p>
+            <p>{[item.operator ?? item.subtitle, item.place].filter(Boolean).join(" · ")}</p>
           </header>
 
           {/* Map */}

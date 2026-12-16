@@ -102,7 +102,7 @@ export default function SeatPicker({
   if (!departure) {
     return (
       <section className="lum-seatpicker" aria-label="Choose a departure">
-        <h4 className="lum-step-title"><span>1</span> Choose your departure</h4>
+        <h4 className="lum-step-title">Choose your departure</h4>
         {error && <p className="lum-form-error" role="alert">{error}</p>}
         {loadFailed ? (
           <div className="lum-empty-inline" role="alert">
@@ -149,7 +149,7 @@ export default function SeatPicker({
 
   return (
     <section className="lum-seatpicker" aria-label="Choose your seats">
-      <h4 className="lum-step-title"><span>2</span> Choose your seats</h4>
+      <h4 className="lum-step-title">Choose your seats</h4>
       <p className="lum-seat-trip">
         <strong>{w.day} · {w.time}</strong>
         <button type="button" className="lum-link-button" onClick={() => { setDeparture(null); setPicked([]); setMap(null); setNote(""); }}>

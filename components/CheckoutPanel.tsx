@@ -278,7 +278,6 @@ export default function CheckoutPanel({ item, initialBusChoice = null, onDone }:
       ) : (
         <>
           <header className="lum-modal-head">
-            <span className="lum-card-category">{item.group}</span>
             <h3>{item.title}</h3>
             <p>
               {[item.operator ?? item.subtitle, item.place, item.startsAt && formatWhen(item.startsAt)]

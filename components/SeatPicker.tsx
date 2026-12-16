@@ -45,7 +45,13 @@ export default function SeatPicker({
     setLoadFailed(false);
     setDepartures(null);
     try {
-      setDepartures(await fetchDepartures(routeId));
+      const ds = await fetchDepartures(routeId);
+      setDepartures(ds);
+      if (ds.length === 1) {
+        setDeparture(ds[0]);
+        setPicked([]);
+        setNote("");
+      }
     } catch {
       setLoadFailed(true);
     }
@@ -102,7 +108,6 @@ export default function SeatPicker({
   if (!departure) {
     return (
       <section className="lum-seatpicker" aria-label="Choose a departure">
-        <h4 className="lum-step-title">Choose your departure</h4>
         {error && <p className="lum-form-error" role="alert">{error}</p>}
         {loadFailed ? (
           <div className="lum-empty-inline" role="alert">

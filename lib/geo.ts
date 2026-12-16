@@ -20,6 +20,22 @@ export async function geocode(place: string): Promise<Coords | null> {
   }
 }
 
+export async function getRoute(from: Coords, to: Coords): Promise<Coords[] | null> {
+  try {
+    const url = `https://router.project-osrm.org/route/v1/driving/${from.lng},${from.lat};${to.lng},${to.lat}?overview=full&geometries=geojson`;
+    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { routes?: { geometry?: { coordinates?: number[][] } }[] };
+    const coords = data?.routes?.[0]?.geometry?.coordinates;
+    if (!Array.isArray(coords) || !coords.length) return null;
+    return coords
+      .map((c) => ({ lat: Number(c[1]), lng: Number(c[0]) }))
+      .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
+  } catch {
+    return null;
+  }
+}
+
 export function getUserLocation(): Promise<Coords | null> {
   if (typeof navigator === "undefined" || !navigator.geolocation) {
     return Promise.resolve(null);

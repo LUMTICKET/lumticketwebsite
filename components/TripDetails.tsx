@@ -50,7 +50,7 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
 
   const item = state.phase === "ready" ? state.item : null;
 
-  // Destination text for a bus route.
+  // Destination / origin text for a bus route.
   const destinationName = useMemo(() => {
     if (!item) return "";
     if (item.routeId !== undefined) {
@@ -58,6 +58,12 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
       return parts[1] || parts[0] || item.place || "";
     }
     return item.place ?? item.title;
+  }, [item]);
+
+  const originName = useMemo(() => {
+    if (!item || item.routeId === undefined) return item?.place ?? "";
+    const parts = item.title.split("→").map((s) => s.trim());
+    return parts[0] || item.place || "";
   }, [item]);
 
   const loadGeo = useCallback(async () => {
@@ -124,7 +130,6 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
         <div className="lum-tripdetails">
           <header className="lum-tripdetails-head">
             <h2>{isBus ? destinationName : item.title}</h2>
-            <p>{[item.operator ?? item.subtitle, item.place].filter(Boolean).join(" · ")}</p>
           </header>
 
           {/* Map */}

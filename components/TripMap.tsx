@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from "react-
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Coords } from "@/lib/geo";
+import { getRoute } from "@/lib/geo";
 
 const icon = L.icon({
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
@@ -28,7 +29,7 @@ function FitBounds({ points }: { points: Coords[] }) {
   useEffect(() => {
     if (points.length < 2) return;
     const bounds = L.latLngBounds(points.map((p) => [p.lat, p.lng]));
-    map.fitBounds(bounds, { padding: [40, 40] });
+    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
   }, [map, points]);
   return null;
 }
@@ -43,19 +44,54 @@ export default function TripMap({
   destinationLabel: string;
 }) {
   const [mounted, setMounted] = useState(false);
+  const [route, setRoute] = useState<Coords[] | null>(null);
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!user || !destination) {
+      setRoute(null);
+      return;
+    }
+    let cancelled = false;
+    getRoute(user, destination).then((r) => {
+      if (cancelled) return;
+      setRoute(r && r.length > 1 ? r : null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user, destination]);
+
   if (!mounted) return <div className="lum-map-placeholder" />;
 
   const center: Coords = destination ?? user ?? { lat: -13.9626, lng: 33.7741 };
-  const points: Coords[] = [];
-  if (user) points.push(user);
-  if (destination) points.push(destination);
+  const points: Coords[] = route && route.length > 1 ? route : [];
+  if (!points.length) {
+    if (user) points.push(user);
+    if (destination) points.push(destination);
+  }
+
+  const linePositions: [number, number][] =
+    route && route.length > 1
+      ? route.map((p) => [p.lat, p.lng])
+      : user && destination
+        ? [
+            [user.lat, user.lng],
+            [destination.lat, destination.lng],
+          ]
+        : [];
 
   return (
     <div className="lum-map-wrap">
-      <MapContainer center={[center.lat, center.lng]} zoom={7} scrollWheelZoom={false} className="lum-map">
+      <MapContainer
+        center={[center.lat, center.lng]}
+        zoom={7}
+        scrollWheelZoom={false}
+        attributionControl={false}
+        className="lum-map"
+      >
         <TileLayer
-          attribution='Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Source: Esri, DeLorme, NAVTEQ'
+          attribution=""
           url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
         />
         {user && (
@@ -68,12 +104,9 @@ export default function TripMap({
             <Popup>{destinationLabel}</Popup>
           </Marker>
         )}
-        {user && destination && (
+        {linePositions.length > 1 && (
           <Polyline
-            positions={[
-              [user.lat, user.lng],
-              [destination.lat, destination.lng],
-            ]}
+            positions={linePositions}
             pathOptions={{ color: "#e11d48", weight: 3, dashArray: "8 6" }}
           />
         )}

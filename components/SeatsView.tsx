@@ -58,8 +58,7 @@ export default function SeatsView({ listingKey }: { listingKey: string }) {
         ) : (
           <div className="lum-seatpage">
             <header className="lum-tripdetails-head">
-              <h2>{item.title.split("→").map((s) => s.trim())[1] || item.title}</h2>
-              <p>{[item.operator ?? item.subtitle, `Departs ${item.title.split("→").map((s) => s.trim())[0]}`].filter(Boolean).join(" · ")}</p>
+              <h2>Select your seat</h2>
             </header>
             <div className="lum-seatpanel glass-panel">
               <SeatPicker

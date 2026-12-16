@@ -808,6 +808,16 @@ body {
   border-radius: 50%;
 }
 
+.gl-mobile-logo {
+  display: inline-flex;
+  align-items: center;
+  color: #121518;
+}
+
+.gl-mobile-logo svg {
+  display: block;
+}
+
 .gl-avatar {
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.92);
@@ -867,7 +877,7 @@ body {
 
   .gl-shell {
     width: 100%;
-    padding: 16px 16px 116px;
+    padding: 16px 16px 24px;
   }
 
   .gl-mobile-top {

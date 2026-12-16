@@ -9,8 +9,6 @@ import {
   Bookmark,
   Bus,
   CalendarDays,
-  Home,
-  Info,
   LayoutGrid,
   Menu,
   RefreshCw,
@@ -136,6 +134,15 @@ export default function Marketplace({
             <ArrowLeft size={20} />
           </Link>
         ) : (
+          <Link href="/" className="gl-mobile-logo" aria-label="Lumticket home">
+            <LogoMark size={24} />
+          </Link>
+        )}
+
+        <div className="gl-mobile-actions">
+          <button type="button" className="gl-icon-btn is-round" aria-label="Search trips" onClick={focusSearch}>
+            <Search size={20} />
+          </button>
           <button
             type="button"
             className="gl-icon-btn"
@@ -146,15 +153,6 @@ export default function Marketplace({
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-        )}
-
-        <div className="gl-mobile-actions">
-          <button type="button" className="gl-icon-btn is-round" aria-label="Search trips" onClick={focusSearch}>
-            <Search size={20} />
-          </button>
-          <Link href="/" className="gl-avatar" aria-label="Lumticket home">
-            <LogoMark size={22} />
-          </Link>
         </div>
       </div>
 
@@ -387,44 +385,6 @@ export default function Marketplace({
         )}
       </section>
 
-      {/* Mobile bottom dock */}
-      <nav className="gl-dock" aria-label="Quick navigation">
-        <button
-          type="button"
-          className={tab === "All" ? "is-active" : ""}
-          aria-label="Explore all"
-          aria-pressed={tab === "All"}
-          onClick={() => pickTab("All")}
-        >
-          <Home size={19} />
-        </button>
-        <button
-          type="button"
-          className={tab === "Buses" ? "is-active" : ""}
-          aria-label="Show bus trips"
-          aria-pressed={tab === "Buses"}
-          onClick={() => pickTab("Buses")}
-        >
-          <Bus size={19} />
-        </button>
-        <button
-          type="button"
-          className={tab === "Events" ? "is-active" : ""}
-          aria-label="Show events"
-          aria-pressed={tab === "Events"}
-          onClick={() => pickTab("Events")}
-        >
-          <CalendarDays size={19} />
-        </button>
-        <a
-          href="https://business.lumticket.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Lumticket for business"
-        >
-          <Info size={19} />
-        </a>
-      </nav>
     </div>
   );
 }

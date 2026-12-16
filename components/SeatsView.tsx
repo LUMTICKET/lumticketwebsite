@@ -40,9 +40,8 @@ export default function SeatsView({ listingKey }: { listingKey: string }) {
       <TicketBackdrop />
       <SiteNav />
       <section className="lum-checkout-page">
-        <Link href={`/trip/${encodeURIComponent(listingKey)}`} className="lum-back-link">
+        <Link href={`/trip/${encodeURIComponent(listingKey)}`} className="lum-back-link" aria-label="Back to trip">
           <ArrowLeft size={16} />
-          <span>Back to trip</span>
         </Link>
         {loading ? (
           <div className="lum-checkout-layout" aria-busy="true">
@@ -59,8 +58,8 @@ export default function SeatsView({ listingKey }: { listingKey: string }) {
         ) : (
           <div className="lum-seatpage">
             <header className="lum-tripdetails-head">
-              <h2>{item.title}</h2>
-              <p>{item.operator ?? item.subtitle}</p>
+              <h2>{item.title.split("→").map((s) => s.trim())[1] || item.title}</h2>
+              <p>{[item.operator ?? item.subtitle, `Departs ${item.title.split("→").map((s) => s.trim())[0]}`].filter(Boolean).join(" · ")}</p>
             </header>
             <div className="lum-seatpanel glass-panel">
               <SeatPicker

@@ -93,9 +93,8 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
         <TicketBackdrop />
         <SiteNav />
         <section className="lum-checkout-page">
-          <Link href="/tickets" className="lum-back-link">
+          <Link href="/tickets" className="lum-back-link" aria-label="Back to trips">
             <ArrowLeft size={16} />
-            <span>Back to trips</span>
           </Link>
           <div className="lum-empty-state" role="status">
             <p>{state.phase === "error" ? "We couldn't load this trip." : "This trip is no longer available."}</p>
@@ -118,15 +117,14 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
       <SiteNav />
 
       <section className="lum-checkout-page">
-        <Link href="/tickets?tab=buses" className="lum-back-link">
+        <Link href="/tickets?tab=buses" className="lum-back-link" aria-label="Back to trips">
           <ArrowLeft size={16} />
-          <span>Back to trips</span>
         </Link>
 
         <div className="lum-tripdetails">
           <header className="lum-tripdetails-head">
             <span className="lum-card-category">{item.group}</span>
-            <h2>{item.title}</h2>
+            <h2>{isBus ? destinationName : item.title}</h2>
             <p>
               {[item.operator ?? item.subtitle, item.place].filter(Boolean).join(" · ")}
               {routeRating ? ` · ${routeRating}` : ""}
@@ -137,9 +135,8 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
           <div className="lum-map-card glass-panel">
             <div className="lum-map-head">
               <span><MapPin size={16} /> Route map</span>
-              <button type="button" className="lum-link-button" onClick={loadGeo} disabled={geoLoading}>
+              <button type="button" className="lum-link-button" onClick={loadGeo} disabled={geoLoading} aria-label="Refresh location">
                 {geoLoading ? <Loader2 className="lum-spin" size={14} /> : <Navigation size={14} />}
-                <span>Refresh location</span>
               </button>
             </div>
             {geoLoading ? (
@@ -150,13 +147,7 @@ export default function TripDetails({ listingKey }: { listingKey: string }) {
             ) : (
               <TripMap user={user} destination={destination} destinationLabel={destinationName} />
             )}
-            <p className="lum-map-note">
-              {user
-                ? destination
-                  ? "Dashed line shows the straight-line travel path from your location to the destination."
-                  : "Destination could not be located on the map."
-                : "Location access was denied; allow location to see your travel line."}
-            </p>
+
           </div>
 
           {/* Select seat card */}

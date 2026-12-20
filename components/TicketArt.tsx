@@ -4,12 +4,12 @@ import { useEffect, useId, useMemo, useState } from "react";
 import QRCode from "qrcode";
 import { formatMoney, type Listing } from "@/lib/api";
 
-const NAVY = "#042045";
-const NAVY_LIGHT = "#0b3769";
-const GOLD = "#cc9f2f";
-const GOLD_LIGHT = "#e0b84f";
+const NAVY = "#002363";
+const NAVY_LIGHT = "#003E8B";
+const GOLD = "#E29D01";
+const GOLD_LIGHT = "#FAC00D";
 const CREAM = "#fffdf7";
-const MUTED = "#c1ccda";
+const MUTED = "#C9D6EC";
 
 const STATUS_LABEL: Record<string, string> = {
   "on-sale": "On sale",
@@ -180,17 +180,14 @@ export function TicketSVG({
 
   const brand = (x: number, y: number) => (
     <g>
-      <rect x={x} y={y - 16} width="22" height="22" rx="6" fill={CREAM} />
-      <text x={x + 11} y={y} textAnchor="middle" fill={NAVY} fontSize="14" fontWeight="800">
-        L
-      </text>
-      <text x={x + 32} y={y} fill={MUTED} fontSize="13" fontWeight="600">
+      <image href="/brand/lumticket-mark.svg" x={x} y={y - 20} width="18" height="25" preserveAspectRatio="xMidYMid meet" />
+      <text x={x + 25} y={y} fill={MUTED} fontSize="13" fontWeight="600">
         Powered by{" "}
         <tspan fill={CREAM} fontWeight="800">
           Lum
         </tspan>
         <tspan fill={GOLD_LIGHT} fontWeight="800">
-          Ticket
+          ticket
         </tspan>
       </text>
     </g>
@@ -301,19 +298,19 @@ export function TicketSVG({
           <text x={cx} y={refY} textAnchor="middle" fill={NAVY} fontSize={tall ? 15 : 14} fontWeight="800" letterSpacing="0.6">
             {paid.reference}
           </text>
-          <text x={cx} y={refY + (tall ? 20 : 18)} textAnchor="middle" fill="#788394" fontSize="11" fontWeight="600">
+          <text x={cx} y={refY + (tall ? 20 : 18)} textAnchor="middle" fill="#6B7790" fontSize="11" fontWeight="600">
             Scan at boarding or entry
           </text>
         </>
       ) : (
-        <text x={cx} y={refY} textAnchor="middle" fill="#788394" fontSize="11" fontWeight="600">
+        <text x={cx} y={refY} textAnchor="middle" fill="#6B7790" fontSize="11" fontWeight="600">
           Your QR code unlocks after payment
         </text>
       )}
       {!tall && (
         <>
           <line x1="680" y1="244" x2="870" y2="244" stroke={NAVY} strokeOpacity="0.14" strokeDasharray="3 5" />
-          <text x="680" y="264" fill="#788394" fontSize="11" fontWeight="600">
+          <text x="680" y="264" fill="#6B7790" fontSize="11" fontWeight="600">
             {priceLabel}
           </text>
           <text x="680" y="288" fill={NAVY} fontSize={priceValue.length > 12 ? 20 : 24} fontWeight="800" letterSpacing="-0.6">

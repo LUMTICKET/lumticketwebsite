@@ -1,25 +1,23 @@
-import { BRAND_COLORS, MARK_SHAPES, MARK_VIEWBOX } from "@/lib/brand-mark";
-
-/** The Lumina fan mark. `light` swaps navy for white so it reads on dark backgrounds. */
-export function LogoMark({ size = 34, light = false }: { size?: number; light?: boolean }) {
-  const width = (MARK_VIEWBOX.width / MARK_VIEWBOX.height) * size;
+/** The mark from the supplied Lumticket SVG, cropped to the symbol. */
+export function LogoMark({ size = 34 }: { size?: number; light?: boolean }) {
   return (
-    <svg width={width} height={size} viewBox={`0 0 ${MARK_VIEWBOX.width} ${MARK_VIEWBOX.height}`} aria-hidden>
-      {MARK_SHAPES.map((s, i) => (
-        <path key={i} d={s.d} fill={s.color === "gold" ? BRAND_COLORS.gold : light ? "#ffffff" : BRAND_COLORS.navy} />
-      ))}
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/brand/lumticket-mark.svg"
+      alt=""
+      aria-hidden="true"
+      className="lum-logo-mark"
+      style={{ height: size, width: "auto" }}
+    />
   );
 }
 
-/** Mark + "lumticket" wordmark. */
+/** Full supplied Lumticket logo (mark + wordmark). */
 export default function Logo({ href = "/", light = false }: { href?: string; light?: boolean }) {
   return (
-    <a href={href} className="lum-logo" aria-label="Lumticket home">
-      <LogoMark light={light} />
-      <span style={light ? { color: "#fffdf7" } : undefined}>
-        lum<span className="lum-gold">ticket</span>
-      </span>
+    <a href={href} className="lum-logo" aria-label="Lumticket home" data-light={light || undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/lumticket-logo.svg" alt="Lumticket" className="lum-logo-img" />
     </a>
   );
 }

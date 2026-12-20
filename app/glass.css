@@ -1,30 +1,30 @@
 /* ═══════════════════════════════════════════════════════════════
-   Glass trip explorer — mobile app look, desktop glass layout
-   Matches the reference: soft gray glass, bold type, white cards,
-   dark pill buttons, floating icon dock.
+   Glass trip explorer — Lumticket royal blue + gold
+   Soft blue-cream glass, bold type, white cards, gold and blue pills.
+   Palette sampled from the supplied Lumticket logo.
    ═══════════════════════════════════════════════════════════════ */
 
 html {
   scroll-behavior: smooth;
-  background: #e6e8ea;
+  background: #F5F7FC;
 }
 
 body {
-  background: #e6e8ea;
+  background: #F5F7FC;
 }
 
 .lum-page.gl-page {
-  --lum-navy: #042045;
-  --lum-gold: #CC9F2F;
-  --lum-cream: #eff2f4;
-  --lum-muted: #55627A;
-  --lum-border: rgba(4, 32, 69, 0.1);
+  --lum-navy: #002363;
+  --lum-gold: #E29D01;
+  --lum-cream: #F3F6FC;
+  --lum-muted: #53617D;
+  --lum-border: rgba(0, 35, 99, 0.1);
   position: relative;
   isolation: isolate;
   min-height: 100vh;
   overflow-x: clip;
-  background: linear-gradient(160deg, #f1f2f3 0%, #e7e9eb 46%, #dfe2e5 100%);
-  color: #042045;
+  background: linear-gradient(155deg, #FFFDF7 0%, #F2F6FE 44%, #E4ECFA 100%);
+  color: #002363;
   font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -47,12 +47,12 @@ body {
 }
 
 .lum-page.gl-page :focus-visible {
-  outline: 2px solid #042045;
+  outline: 2px solid #002363;
   outline-offset: 3px;
 }
 
 .gl-page .lum-gold {
-  color: #CC9F2F;
+  color: #E29D01;
 }
 
 /* ─────────── Frosted background ─────────── */
@@ -64,21 +64,21 @@ body {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 62%),
-    linear-gradient(160deg, #f1f2f3 0%, #e7e9eb 46%, #dfe2e5 100%);
+    radial-gradient(110% 72% at 50% 0%, rgba(255, 255, 255, 0.88), transparent 64%),
+    linear-gradient(155deg, #FFFDF7 0%, #F2F6FE 44%, #E4ECFA 100%);
 }
 
 .gl-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.22;
+  opacity: 0.5;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.7) 1px, transparent 1px);
+    linear-gradient(rgba(0, 62, 139, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 62, 139, 0.055) 1px, transparent 1px);
   background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(circle at 50% 26%, #000, transparent 76%);
-  mask-image: radial-gradient(circle at 50% 26%, #000, transparent 76%);
+  -webkit-mask-image: radial-gradient(circle at 50% 24%, #000, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 24%, #000, transparent 74%);
 }
 
 .gl-orb {
@@ -94,7 +94,7 @@ body {
   height: 52vw;
   min-width: 460px;
   min-height: 460px;
-  background: radial-gradient(circle at 38% 38%, rgba(255, 255, 255, 0.95), rgba(197, 214, 228, 0.5) 44%, rgba(197, 214, 228, 0) 72%);
+  background: radial-gradient(circle at 38% 38%, rgba(255, 255, 255, 0.95), rgba(0, 73, 157, 0.2) 44%, rgba(0, 73, 157, 0) 72%);
 }
 
 .gl-orb-b {
@@ -105,7 +105,7 @@ body {
   min-width: 400px;
   min-height: 400px;
   opacity: 0.7;
-  background: radial-gradient(circle, rgba(255, 222, 190, 0.5), rgba(255, 222, 190, 0) 68%);
+  background: radial-gradient(circle, rgba(250, 192, 13, 0.36), rgba(250, 192, 13, 0) 68%);
 }
 
 .gl-orb-c {
@@ -116,7 +116,7 @@ body {
   min-width: 300px;
   min-height: 300px;
   opacity: 0.6;
-  background: radial-gradient(circle, rgba(183, 210, 205, 0.34), rgba(183, 210, 205, 0) 70%);
+  background: radial-gradient(circle, rgba(0, 73, 157, 0.18), rgba(0, 73, 157, 0) 70%);
 }
 
 /* ─────────── Shared glass surface ─────────── */
@@ -133,11 +133,11 @@ body {
 .gl-result-count,
 .gl-icon-btn,
 .gl-avatar {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.42));
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(244, 248, 255, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow:
-    0 18px 46px rgba(37, 49, 61, 0.09),
-    0 2px 8px rgba(37, 49, 61, 0.04),
+    0 18px 46px rgba(0, 35, 99, 0.1),
+    0 2px 8px rgba(0, 35, 99, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
   -webkit-backdrop-filter: blur(24px) saturate(150%);
   backdrop-filter: blur(24px) saturate(150%);
@@ -154,12 +154,12 @@ body {
   flex: none;
   min-height: 44px;
   padding: 0 19px;
-  border: 1px solid #CC9F2F;
+  border: 1px solid #E29D01;
   border-radius: 999px;
-  background: linear-gradient(135deg, #d3a63c, #CC9F2F);
-  color: #042045;
+  background: linear-gradient(135deg, #FAC00D, #E29D01);
+  color: #002363;
   box-shadow:
-    0 10px 24px rgba(204, 159, 47, 0.28),
+    0 10px 24px rgba(226, 157, 1, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
   font-size: 13.5px;
   font-weight: 650;
@@ -171,10 +171,10 @@ body {
 
 .gl-btn-dark:hover,
 .lum-page.gl-page a.gl-btn-dark:hover {
-  background: linear-gradient(135deg, #CC9F2F, #936E10);
+  background: linear-gradient(135deg, #E29D01, #B57400);
   transform: translateY(-2px);
   box-shadow:
-    0 14px 28px rgba(4, 32, 69, 0.22),
+    0 14px 28px rgba(0, 35, 99, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
@@ -211,16 +211,16 @@ body {
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.5));
   box-shadow:
-    0 18px 50px rgba(37, 49, 61, 0.12),
+    0 18px 50px rgba(0, 35, 99, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 .gl-nav .lum-logo {
-  gap: 9px;
-  color: #042045;
-  font-size: 22px;
-  font-weight: 750;
-  letter-spacing: -1.2px;
+  padding: 0;
+}
+
+.gl-nav .lum-logo-img {
+  height: 38px;
 }
 
 .gl-nav-links {
@@ -232,19 +232,23 @@ body {
 .gl-nav-links a {
   padding: 10px 16px;
   border-radius: 999px;
-  color: #55627A;
+  color: #53617D;
   font-size: 14px;
   font-weight: 600;
   transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
-.gl-nav-links a:hover,
+.gl-nav-links a:hover {
+  color: #002363;
+  background: rgba(0, 62, 139, 0.08);
+}
+
 .gl-nav-links a.is-active {
-  color: #042045;
-  background: rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+  background: linear-gradient(135deg, #002363, #003E8B);
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 4px 14px rgba(37, 49, 61, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 16px rgba(0, 35, 99, 0.2);
 }
 
 .gl-nav-actions {
@@ -255,21 +259,35 @@ body {
 
 .gl-nav-partner {
   padding: 10px 8px;
-  color: #55627A;
+  color: #53617D;
   font-size: 13px;
   font-weight: 600;
   transition: color 180ms ease;
 }
 
 .gl-nav-partner:hover {
-  color: #042045;
+  color: #002363;
 }
 
 .gl-nav .gl-btn-dark,
 .lum-page.gl-page .gl-nav a.gl-nav-cta.gl-btn-dark {
   min-height: 46px;
   padding: 0 20px;
+  border-color: rgba(226, 157, 1, 0.9);
+  background: linear-gradient(135deg, #002363, #003E8B);
   color: #ffffff;
+  box-shadow:
+    0 12px 26px rgba(0, 35, 99, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.gl-nav .gl-btn-dark:hover,
+.lum-page.gl-page .gl-nav a.gl-nav-cta.gl-btn-dark:hover {
+  background: linear-gradient(135deg, #003E8B, #00499D);
+  color: #ffffff;
+  box-shadow:
+    0 14px 28px rgba(0, 35, 99, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 /* ─────────── Page shell ─────────── */
@@ -289,26 +307,63 @@ body {
 /* ─────────── Hero ─────────── */
 
 .gl-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 190px;
   margin-bottom: 24px;
 }
 
+.gl-hero::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 174px;
+  height: 174px;
+  pointer-events: none;
+  background: url("/brand/lumticket-mark.svg") center / contain no-repeat;
+  filter: drop-shadow(0 22px 26px rgba(0, 35, 99, 0.2));
+  transform: translateY(-54%) rotate(-7deg);
+}
+
 .gl-welcome {
-  margin: 0 0 8px;
-  color: #55627A;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  color: #003E8B;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gl-welcome::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #E29D01, #FAC00D);
 }
 
 .gl-hero h1 {
+  position: relative;
+  z-index: 1;
   max-width: 11em;
   margin: 0;
-  color: #042045;
+  color: #002363;
   font-size: clamp(40px, 4.4vw, 60px);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.052em;
   text-wrap: balance;
+}
+
+.gl-hero h1 span {
+  color: #B57400;
 }
 
 /* ─────────── Search row + filter ─────────── */
@@ -328,9 +383,9 @@ body {
   height: 54px;
   padding: 0 16px;
   border-radius: 999px;
-  color: #55627A;
+  color: #53617D;
   box-shadow:
-    0 10px 26px rgba(37, 49, 61, 0.07),
+    0 10px 26px rgba(0, 35, 99, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
@@ -342,14 +397,14 @@ body {
   border: 0;
   outline: none;
   background: transparent;
-  color: #042045;
+  color: #002363;
   font-size: 15px;
   font-weight: 500;
   appearance: none;
 }
 
 .gl-search input::placeholder {
-  color: #55627A;
+  color: #53617D;
   font-weight: 450;
 }
 
@@ -358,8 +413,8 @@ body {
 }
 
 .gl-search:focus-within {
-  border-color: rgba(4, 32, 69, 0.35);
-  color: #042045;
+  border-color: rgba(0, 35, 99, 0.35);
+  color: #002363;
 }
 
 .gl-search-clear {
@@ -371,13 +426,13 @@ body {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(4, 32, 69, 0.07);
-  color: #55627A;
+  background: rgba(0, 35, 99, 0.07);
+  color: #53617D;
   cursor: pointer;
 }
 
 .gl-search-clear:hover {
-  background: rgba(4, 32, 69, 0.12);
+  background: rgba(0, 35, 99, 0.12);
 }
 
 .gl-filter-toggle {
@@ -388,7 +443,7 @@ body {
   place-items: center;
   padding: 0;
   border-radius: 50%;
-  color: #55627A;
+  color: #53617D;
   cursor: pointer;
   transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
@@ -399,10 +454,10 @@ body {
 }
 
 .gl-filter-toggle.is-active {
-  border-color: #CC9F2F;
-  background: linear-gradient(135deg, #d3a63c, #CC9F2F);
-  color: #042045;
-  box-shadow: 0 10px 22px rgba(204, 159, 47, 0.28);
+  border-color: #E29D01;
+  background: linear-gradient(135deg, #FAC00D, #E29D01);
+  color: #002363;
+  box-shadow: 0 10px 22px rgba(226, 157, 1, 0.28);
 }
 
 /* ─────────── Category chips ─────────── */
@@ -426,7 +481,7 @@ body {
   min-height: 54px;
   padding: 0;
   border-radius: 999px;
-  color: #55627A;
+  color: #53617D;
   font-size: 14px;
   font-weight: 650;
   white-space: nowrap;
@@ -445,30 +500,33 @@ body {
 
 .gl-chip:hover {
   background: rgba(255, 255, 255, 0.86);
-  color: #042045;
+  color: #002363;
   transform: translateY(-1px);
 }
 
 .gl-chip.is-active {
   width: auto;
   padding: 6px 20px 6px 6px;
-  border-color: #CC9F2F;
-  background: linear-gradient(135deg, #d3a63c, #CC9F2F);
-  color: #042045;
-  box-shadow: 0 12px 26px rgba(204, 159, 47, 0.28);
+  border-color: #E29D01;
+  background: linear-gradient(135deg, #002363, #003E8B);
+  color: #ffffff;
+  box-shadow:
+    0 12px 26px rgba(0, 35, 99, 0.26),
+    0 0 0 2px rgba(226, 157, 1, 0.35);
 }
 
 .gl-chip.is-active:hover {
-  background: linear-gradient(135deg, #CC9F2F, #936E10);
-  color: #042045;
+  background: linear-gradient(135deg, #003E8B, #00499D);
+  color: #ffffff;
 }
 
 .gl-chip.is-active .gl-chip-icon {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #ffffff;
-  color: #042045;
+  background: linear-gradient(135deg, #FAC00D, #E29D01);
+  color: #002363;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .gl-chip.is-active .gl-chip-label {
@@ -490,18 +548,28 @@ body {
 }
 
 .gl-kicker {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 7px;
   margin-bottom: 6px;
-  color: #55627A;
+  color: #003E8B;
   font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  font-weight: 750;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
+}
+
+.gl-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #E29D01;
 }
 
 .gl-results-head h2 {
   margin: 0;
-  color: #042045;
+  color: #002363;
   font-size: clamp(24px, 2.4vw, 32px);
   font-weight: 780;
   line-height: 1.08;
@@ -515,12 +583,13 @@ body {
   min-height: 40px;
   padding: 0 16px;
   border-radius: 999px;
-  color: #55627A;
+  border-color: rgba(226, 157, 1, 0.45);
+  color: #002363;
   font-size: 13px;
   font-weight: 650;
   white-space: nowrap;
   box-shadow:
-    0 8px 22px rgba(37, 49, 61, 0.07),
+    0 8px 22px rgba(0, 35, 99, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 0.94);
 }
 
@@ -539,16 +608,30 @@ body {
   min-width: 0;
   padding: 12px 12px 14px;
   overflow: hidden;
+  border-color: rgba(0, 62, 139, 0.09);
   border-radius: 30px;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.44));
-  transition: transform 240ms ease, box-shadow 240ms ease;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(244, 248, 255, 0.58));
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.gl-trip-card:not(.gl-skeleton)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 30px;
+  left: 30px;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, #002363, #003E8B 42%, #E29D01 76%, #FAC00D);
+  opacity: 0.9;
 }
 
 .gl-trip-card:not(.gl-skeleton):hover {
+  border-color: rgba(226, 157, 1, 0.55);
   transform: translateY(-4px);
   box-shadow:
-    0 28px 66px rgba(37, 49, 61, 0.14),
-    0 2px 8px rgba(37, 49, 61, 0.04),
+    0 28px 66px rgba(0, 35, 99, 0.16),
+    0 2px 8px rgba(0, 35, 99, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
@@ -570,9 +653,9 @@ body {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.82);
   box-shadow:
-    0 4px 12px rgba(37, 49, 61, 0.06),
+    0 4px 12px rgba(0, 35, 99, 0.06),
     inset 0 1px 0 #ffffff;
-  color: #042045;
+  color: #002363;
   font-size: 13px;
   font-weight: 700;
   line-height: 1;
@@ -580,7 +663,7 @@ body {
 }
 
 .gl-card-badge svg {
-  color: #042045;
+  color: #C98201;
 }
 
 .gl-bookmark {
@@ -588,7 +671,7 @@ body {
   width: 34px;
   height: 34px;
   place-items: center;
-  color: #042045;
+  color: #002363;
 }
 
 .gl-trip-visual {
@@ -642,14 +725,15 @@ body {
   gap: 10px;
   border-radius: 22px;
   background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.9), transparent 55%),
-    linear-gradient(140deg, #55627A, #55627A);
-  color: #55627A;
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(140deg, #002363, #00499D);
+  color: #FAC00D;
   text-align: center;
 }
 
 .gl-event-fallback span {
   max-width: 20ch;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -671,7 +755,7 @@ body {
 .gl-operator {
   margin: 0 0 3px;
   overflow: hidden;
-  color: #042045;
+  color: #002363;
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.015em;
@@ -687,7 +771,7 @@ body {
   align-items: baseline;
   gap: 0 5px;
   margin: 0;
-  color: #55627A;
+  color: #53617D;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
@@ -695,7 +779,7 @@ body {
 
 .gl-trip-line strong {
   flex: none;
-  color: #042045;
+  color: #002363;
   font-size: 15px;
   font-weight: 760;
   letter-spacing: -0.02em;
@@ -754,12 +838,12 @@ body {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.62);
   box-shadow: inset 0 1px 0 #ffffff;
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-empty h3 {
   margin: 2px 0 0;
-  color: #042045;
+  color: #002363;
   font-size: 22px;
   font-weight: 730;
   letter-spacing: -0.035em;
@@ -768,7 +852,7 @@ body {
 .gl-empty p {
   max-width: 42ch;
   margin: 0;
-  color: #55627A;
+  color: #53617D;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -812,11 +896,14 @@ body {
 .gl-mobile-logo {
   display: inline-flex;
   align-items: center;
-  color: #042045;
+  color: #002363;
 }
 
+.gl-mobile-logo img,
 .gl-mobile-logo svg {
   display: block;
+  width: auto;
+  height: 38px;
 }
 
 .gl-avatar {
@@ -910,7 +997,7 @@ body {
     border-radius: 26px;
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.66));
     box-shadow:
-      0 24px 60px rgba(37, 49, 61, 0.2),
+      0 24px 60px rgba(0, 35, 99, 0.2),
       inset 0 1px 0 #ffffff;
     animation: gl-pop 180ms ease-out;
   }
@@ -926,7 +1013,7 @@ body {
     border: 0;
     border-radius: 16px;
     background: transparent;
-    color: #042045;
+    color: #002363;
     font-size: 15px;
     font-weight: 620;
     text-align: left;
@@ -939,7 +1026,7 @@ body {
   }
 
   .gl-mobile-menu svg {
-    color: #55627A;
+    color: #53617D;
   }
 
   .gl-dock {
@@ -955,7 +1042,7 @@ body {
     border-radius: 999px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.52));
     box-shadow:
-      0 18px 46px rgba(37, 49, 61, 0.22),
+      0 18px 46px rgba(0, 35, 99, 0.22),
       inset 0 1px 0 #ffffff;
     -webkit-backdrop-filter: blur(26px) saturate(160%);
     backdrop-filter: blur(26px) saturate(160%);
@@ -972,7 +1059,7 @@ body {
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: #55627A;
+    color: #53617D;
     cursor: pointer;
     transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   }
@@ -980,13 +1067,24 @@ body {
   .gl-dock button:hover,
   .gl-dock a:hover {
     background: rgba(255, 255, 255, 0.64);
-    color: #042045;
+    color: #002363;
   }
 
   .gl-dock button.is-active {
-    background: linear-gradient(135deg, #d3a63c, #CC9F2F);
-    box-shadow: 0 10px 22px rgba(204, 159, 47, 0.28);
-    color: #042045;
+    background: linear-gradient(135deg, #FAC00D, #E29D01);
+    box-shadow: 0 10px 22px rgba(226, 157, 1, 0.28);
+    color: #002363;
+  }
+}
+
+@media (max-width: 900px) {
+  .gl-hero {
+    display: block;
+    min-height: 0;
+  }
+
+  .gl-hero::after {
+    display: none;
   }
 }
 
@@ -1113,18 +1211,18 @@ body {
   width: 44px;
   height: 44px;
   margin-bottom: 20px;
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(0, 35, 99, 0.06);
   border-radius: 14px;
-  background: #f8f9fa;
+  background: #F5F8FD;
   box-shadow:
-    0 4px 12px rgba(37, 49, 61, 0.06),
+    0 4px 12px rgba(0, 35, 99, 0.06),
     inset 0 1px 0 #ffffff;
-  color: #55627A;
+  color: #53617D;
   transition: background 160ms ease, color 160ms ease;
 }
 
 .gl-checkout-root .lum-back-link:hover {
-  background: #eef1f5;
+  background: #E9F0FA;
   color: #111827;
 }
 
@@ -1138,8 +1236,8 @@ body {
   border-radius: 30px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.42));
   box-shadow:
-    0 24px 64px rgba(37, 49, 61, 0.11),
-    0 2px 8px rgba(37, 49, 61, 0.04),
+    0 24px 64px rgba(0, 35, 99, 0.11),
+    0 2px 8px rgba(0, 35, 99, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
   -webkit-backdrop-filter: blur(26px) saturate(150%);
   backdrop-filter: blur(26px) saturate(150%);
@@ -1153,7 +1251,7 @@ body {
 .gl-checkout-root .lum-checkout-card {
   padding: clamp(22px, 3vw, 34px);
   box-shadow:
-    0 24px 64px rgba(37, 49, 61, 0.11),
+    0 24px 64px rgba(0, 35, 99, 0.11),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
@@ -1174,7 +1272,7 @@ body {
 
 .gl-checkout-root .lum-preview-poster {
   border-radius: 22px;
-  box-shadow: 0 14px 34px rgba(37, 49, 61, 0.16);
+  box-shadow: 0 14px 34px rgba(0, 35, 99, 0.16);
 }
 
 .gl-checkout-root .lum-checkout-ticket {
@@ -1183,58 +1281,58 @@ body {
 }
 
 .gl-checkout-root .lum-ticket-details div {
-  border-color: rgba(4, 32, 69, 0.08);
+  border-color: rgba(0, 35, 99, 0.08);
 }
 
 .gl-checkout-root .lum-ticket-details dt {
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-ticket-chips li,
 .gl-checkout-root .lum-card-category {
   border-color: rgba(255, 255, 255, 0.8);
   background: rgba(255, 255, 255, 0.6);
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-modal-head h3 {
-  color: #042045;
+  color: #002363;
   font-weight: 750;
   letter-spacing: -0.045em;
 }
 
 .gl-checkout-root .lum-modal-head p {
-  color: #55627A;
+  color: #53617D;
   line-height: 1.5;
 }
 
 .gl-checkout-root .lum-field > span {
-  color: #55627A;
+  color: #53617D;
   font-weight: 650;
 }
 
 .gl-checkout-root .lum-field input,
 .gl-checkout-root .lum-field select {
-  border: 1px solid rgba(4, 32, 69, 0.1);
+  border: 1px solid rgba(0, 35, 99, 0.1);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.7);
-  color: #042045;
+  color: #002363;
   box-shadow: inset 0 1px 0 #ffffff;
 }
 
 .gl-checkout-root .lum-field input::placeholder {
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-field input:focus,
 .gl-checkout-root .lum-field select:focus {
-  border-color: #042045;
-  outline: 2px solid rgba(4, 32, 69, 0.12);
+  border-color: #002363;
+  outline: 2px solid rgba(0, 35, 99, 0.12);
   outline-offset: 1px;
 }
 
 .gl-checkout-root .lum-stepper {
-  border-color: rgba(4, 32, 69, 0.1);
+  border-color: rgba(0, 35, 99, 0.1);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.7);
 }
@@ -1242,19 +1340,19 @@ body {
 .gl-checkout-root .lum-button-gold,
 .gl-checkout-root .lum-seat-continue,
 .lum-page.gl-page .gl-checkout-root a.lum-button-gold {
-  border: 1px solid #CC9F2F;
+  border: 1px solid #E29D01;
   border-radius: 999px;
-  background: linear-gradient(135deg, #d3a63c, #CC9F2F);
-  color: #042045 !important;
+  background: linear-gradient(135deg, #FAC00D, #E29D01);
+  color: #002363 !important;
   box-shadow:
-    0 12px 26px rgba(204, 159, 47, 0.28),
+    0 12px 26px rgba(226, 157, 1, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
   font-weight: 700;
 }
 
 .gl-checkout-root .lum-button-gold:hover,
 .gl-checkout-root .lum-seat-continue:hover:not(:disabled) {
-  background: linear-gradient(135deg, #CC9F2F, #936E10);
+  background: linear-gradient(135deg, #E29D01, #B57400);
 }
 
 .gl-checkout-root .lum-button-gold:disabled,
@@ -1271,10 +1369,10 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.84);
   border-radius: 30px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
-  box-shadow: 0 22px 60px rgba(37, 49, 61, 0.1), inset 0 1px 0 #ffffff;
+  box-shadow: 0 22px 60px rgba(0, 35, 99, 0.1), inset 0 1px 0 #ffffff;
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-empty-state .lum-button-outline-sm,
@@ -1284,22 +1382,22 @@ body {
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid #CC9F2F;
+  border: 1px solid #E29D01;
   border-radius: 999px;
-  background: linear-gradient(135deg, #d3a63c, #CC9F2F);
-  color: #042045;
+  background: linear-gradient(135deg, #FAC00D, #E29D01);
+  color: #002363;
   font-weight: 650;
   cursor: pointer;
 }
 
 .gl-checkout-root .lum-form-hint,
 .gl-checkout-root .lum-form-fineprint {
-  color: #55627A;
+  color: #53617D;
   line-height: 1.55;
 }
 
 .gl-checkout-root .lum-link-button {
-  color: #042045;
+  color: #002363;
   font-weight: 600;
   text-underline-offset: 3px;
 }
@@ -1313,13 +1411,13 @@ body {
 /* Seat picker */
 
 .gl-checkout-root .lum-step-title {
-  color: #042045;
+  color: #002363;
   font-weight: 740;
   letter-spacing: -0.035em;
 }
 
 .gl-checkout-root .lum-step-title span {
-  background: #042045;
+  background: #002363;
   color: #ffffff;
 }
 
@@ -1327,7 +1425,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.5);
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-departures button {
@@ -1335,37 +1433,37 @@ body {
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.62);
   box-shadow:
-    0 8px 22px rgba(37, 49, 61, 0.06),
+    0 8px 22px rgba(0, 35, 99, 0.06),
     inset 0 1px 0 #ffffff;
-  color: #042045;
+  color: #002363;
 }
 
 .gl-checkout-root .lum-departures button:hover:not(:disabled) {
-  border-color: rgba(4, 32, 69, 0.25);
+  border-color: rgba(0, 35, 99, 0.25);
   background: rgba(255, 255, 255, 0.86);
   transform: translateY(-2px);
 }
 
 .gl-checkout-root .lum-dep-when svg {
-  color: #CC9F2F;
+  color: #E29D01;
 }
 
 .gl-checkout-root .lum-dep-meta small {
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-seat-legend {
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-seat-dot {
-  border-color: #042045;
+  border-color: #002363;
   border-radius: 7px;
 }
 
 .gl-checkout-root .lum-seat-dot.is-picked {
-  border-color: #CC9F2F;
-  background: #CC9F2F;
+  border-color: #E29D01;
+  background: #E29D01;
 }
 
 .gl-checkout-root .lum-bus-map {
@@ -1375,55 +1473,55 @@ body {
   border-radius: 34px 34px 24px 24px;
   background: rgba(255, 255, 255, 0.55);
   box-shadow:
-    0 16px 40px rgba(37, 49, 61, 0.09),
+    0 16px 40px rgba(0, 35, 99, 0.09),
     inset 0 1px 0 #ffffff;
 }
 
 .gl-checkout-root .lum-bus-front {
-  border-bottom: 1px dashed rgba(4, 32, 69, 0.16);
-  color: #55627A;
+  border-bottom: 1px dashed rgba(0, 35, 99, 0.16);
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-wheel {
-  border-color: #042045;
+  border-color: #002363;
 }
 
 .gl-checkout-root .lum-wheel::after {
-  background: #042045;
+  background: #002363;
 }
 
 .gl-checkout-root .lum-seat {
-  border: 1px solid rgba(4, 32, 69, 0.24);
+  border: 1px solid rgba(0, 35, 99, 0.24);
   border-radius: 13px 13px 8px 8px;
   background: rgba(255, 255, 255, 0.82);
-  color: #042045;
+  color: #002363;
   font-weight: 750;
 }
 
 .gl-checkout-root .lum-seat:hover:not(:disabled) {
   background: #ffffff;
-  box-shadow: 0 6px 14px rgba(37, 49, 61, 0.1);
+  box-shadow: 0 6px 14px rgba(0, 35, 99, 0.1);
 }
 
 .gl-checkout-root .lum-seat.is-picked {
-  border-color: #CC9F2F;
-  background: linear-gradient(135deg, #d3a63c, #CC9F2F);
-  color: #042045;
-  box-shadow: 0 8px 18px rgba(204, 159, 47, 0.28);
+  border-color: #E29D01;
+  background: linear-gradient(135deg, #FAC00D, #E29D01);
+  color: #002363;
+  box-shadow: 0 8px 18px rgba(226, 157, 1, 0.28);
 }
 
 .gl-checkout-root .lum-seat.is-taken {
-  border-color: rgba(4, 32, 69, 0.06);
-  background: rgba(4, 32, 69, 0.08);
-  color: #55627A;
+  border-color: rgba(0, 35, 99, 0.06);
+  background: rgba(0, 35, 99, 0.08);
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-seat:focus-visible {
-  outline-color: rgba(4, 32, 69, 0.35);
+  outline-color: rgba(0, 35, 99, 0.35);
 }
 
 .gl-checkout-root .lum-seat-summary {
-  border-top: 1px solid rgba(4, 32, 69, 0.08);
+  border-top: 1px solid rgba(0, 35, 99, 0.08);
   border-radius: 0 0 30px 30px;
   background: rgba(255, 255, 255, 0.62);
   -webkit-backdrop-filter: blur(18px);
@@ -1431,30 +1529,30 @@ body {
 }
 
 .gl-checkout-root .lum-seat-summary small {
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-seat-summary strong {
-  color: #042045;
+  color: #002363;
 }
 
 .gl-checkout-root .lum-seat-chosen {
-  border: 1px solid rgba(4, 32, 69, 0.18);
+  border: 1px solid rgba(0, 35, 99, 0.18);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.6);
 }
 
 .gl-checkout-root .lum-seat-chosen small {
-  color: #55627A;
+  color: #53617D;
 }
 
 .gl-checkout-root .lum-paid-head h3 {
-  color: #042045;
+  color: #002363;
   font-weight: 750;
 }
 
 .gl-checkout-root .lum-paid-lead {
-  color: #55627A;
+  color: #53617D;
 }
 
 @media (min-width: 901px) {
@@ -1525,7 +1623,7 @@ body {
 
 .lum-tripdetails-head h2 {
   margin: 6px 0 4px;
-  color: #042045;
+  color: #002363;
   font-size: clamp(22px, 3vw, 30px);
   font-weight: 780;
   letter-spacing: -0.04em;
@@ -1533,7 +1631,7 @@ body {
 
 .lum-tripdetails-head p {
   margin: 0;
-  color: #55627A;
+  color: #53617D;
   font-size: 14px;
 }
 
@@ -1553,7 +1651,7 @@ body {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 10px;
-  color: #55627A;
+  color: #53617D;
   font-size: 14px;
   font-weight: 650;
 }
@@ -1579,12 +1677,12 @@ body {
   gap: 10px;
   border-radius: 20px;
   background: rgba(255,255,255,0.5);
-  color: #55627A;
+  color: #53617D;
 }
 
 .lum-map-note {
   margin: 10px 0 0;
-  color: #55627A;
+  color: #53617D;
   font-size: 12.5px;
   line-height: 1.5;
 }
@@ -1613,14 +1711,14 @@ body {
 
 .lum-selectseat-info strong {
   display: block;
-  color: #042045;
+  color: #002363;
   font-size: 15px;
   font-weight: 700;
 }
 
 .lum-selectseat-info small {
   display: block;
-  color: #55627A;
+  color: #53617D;
   font-size: 12.5px;
   margin-top: 2px;
 }
@@ -1634,14 +1732,14 @@ body {
 .lum-buy-btn {
   width: 100%;
   min-height: 52px;
-  border: 1px solid #CC9F2F;
+  border: 1px solid #E29D01;
   border-radius: 999px;
-  background: linear-gradient(135deg, #d3a63c, #CC9F2F);
-  color: #042045;
+  background: linear-gradient(135deg, #FAC00D, #E29D01);
+  color: #002363;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 12px 26px rgba(204, 159, 47, 0.28);
+  box-shadow: 0 12px 26px rgba(226, 157, 1, 0.28);
 }
 
 .lum-buy-btn:disabled {
@@ -1704,7 +1802,7 @@ body {
   border: 1px solid rgba(18,21,24,0.1);
   border-radius: 50%;
   background: rgba(255,255,255,0.8);
-  color: #042045;
+  color: #002363;
   cursor: pointer;
 }
 

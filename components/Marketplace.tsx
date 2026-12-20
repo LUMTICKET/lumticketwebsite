@@ -18,7 +18,7 @@ import {
   Ticket,
   X,
 } from "lucide-react";
-import { LogoMark } from "@/components/Logo";
+import Logo from "@/components/Logo";
 import { fetchEvents, fetchRoutes, formatMoney, type Listing } from "@/lib/api";
 
 type Tab = "All" | "Buses" | "Events";
@@ -134,9 +134,9 @@ export default function Marketplace({
             <ArrowLeft size={20} />
           </Link>
         ) : (
-          <Link href="/" className="gl-mobile-logo" aria-label="Lumticket home">
-            <LogoMark size={24} />
-          </Link>
+          <div className="gl-mobile-logo">
+            <Logo />
+          </div>
         )}
 
         <div className="gl-mobile-actions">
@@ -184,7 +184,17 @@ export default function Marketplace({
       {/* Hero copy */}
       <section className="gl-hero" id="explore">
         <p className="gl-welcome">{variant === "trips" ? "Hi, Welcome back" : "Hi, Welcome"}</p>
-        <h1>{variant === "trips" ? "Find Your Next Trip" : "Explore New Bus Trips"}</h1>
+        <h1>
+          {variant === "trips" ? (
+            <>
+              Find Your <span>Next Trip</span>
+            </>
+          ) : (
+            <>
+              Explore New <span>Bus Trips</span>
+            </>
+          )}
+        </h1>
       </section>
 
       <div className="gl-chips" role="tablist" aria-label="Ticket type">

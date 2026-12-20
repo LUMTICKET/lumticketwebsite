@@ -391,7 +391,7 @@ export default function Marketplace({
                       </button>
                     ) : (
                       <Link href={isBus ? `/trip/${encodeURIComponent(item.key)}` : `/checkout/${encodeURIComponent(item.key)}`} className="gl-btn-dark">
-                        <span>{isBus ? "View details" : "Buy now"}</span>
+                        <span>Buy now</span>
                       </Link>
                     )}
                   </div>

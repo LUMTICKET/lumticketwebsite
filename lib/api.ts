@@ -175,21 +175,26 @@ export async function fetchEvents(): Promise<Listing[]> {
 export async function fetchRoutes(): Promise<Listing[]> {
   const data = await request<unknown>("/api/catalog/routes");
   const routes = toArray(data, "routes").map(normalizeRoute);
-  // Bus routes may not carry a photo on the route record; fetch the uploaded
-  // bus/trip image from the first upcoming departure so cards and tickets use it.
-  await Promise.all(
+  // Keep only bus routes that have at least one open departure. Also use the
+  // uploaded bus/trip image from the first upcoming departure when needed.
+  const checked = await Promise.all(
     routes.map(async (route) => {
-      if (route.image || route.routeId === undefined) return;
+      if (route.routeId === undefined) return null;
       try {
         const departures = await fetchDepartures(route.routeId);
-        const first = departures.find((d) => d.image);
-        if (first?.image) route.image = first.image;
+        if (departures.length === 0) return null;
+        if (!route.image) {
+          const first = departures.find((d) => d.image);
+          if (first?.image) route.image = first.image;
+        }
+        return route;
       } catch {
-        /* keep the fallback image */
+        /* hide routes whose departures cannot be checked */
+        return null;
       }
     }),
   );
-  return routes;
+  return checked.filter((route): route is Listing => route !== null);
 }
 
 /* ------------------------------ bus departures ------------------------------ */
